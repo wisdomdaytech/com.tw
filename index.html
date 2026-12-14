@@ -48,7 +48,7 @@
     <script src="theme.js" defer></script>
 
     <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261214">
 </head>
 <body>
     <!-- 動態科技背景 -->
@@ -139,6 +139,13 @@
                 <li class="nav-item dropdown subsidy-nav">
                     <div class="nav-dropdown-heading"><a href="#subsidies">政府補助案申請</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="subsidy-nav-menu" aria-label="展開政府補助案申請子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
                     <ul class="dropdown-menu" id="subsidy-nav-menu"></ul>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>社群焦點｜社群關鍵字監看與推播</span></a></li>
+                        <li><a href="customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a href="#insights" onclick="showPage('insights')">AI 實戰觀點</a>
@@ -254,6 +261,14 @@
                         </div>
                     </div>
                 </div>
+
+                <section class="home-products" aria-labelledby="home-products-heading">
+                    <div class="partners-heading"><p class="subsidy-eyebrow">OUR PRODUCTS</p><h2 id="home-products-heading">自主研發產品</h2><p>把課堂上的自動化思維做成工具，幫你省下盯社群與回訊息的時間。</p></div>
+                    <div class="home-products-grid">
+                        <a class="home-product-card" href="social-focus.html"><img src="image/products/social-focus-hero.svg" alt="社群焦點監看工作台：關鍵字設定、新貼文列表與 LINE、Telegram 推播" loading="lazy" width="960" height="600"><span class="home-product-name">社群焦點 SocialFocus</span><span>Facebook、Instagram、Threads 關鍵字與社團監看，新貼文推播到 LINE／Telegram。</span><span class="home-product-more">了解社群焦點 →</span></a>
+                        <a class="home-product-card" href="customer-care-system.html"><img src="image/products/customer-care-hero.svg" alt="客情維護系統整合收件匣：六大平台訊息、客戶資料卡與 Excel 同步" loading="lazy" width="960" height="600"><span class="home-product-name">客情維護系統 Relate</span><span>LINE、FB、IG、Threads、YouTube、Gmail 訊息集中回覆，客戶追蹤自動同步 Excel。</span><span class="home-product-more">了解客情維護系統 →</span></a>
+                    </div>
+                </section>
 
                 <section class="partners-section" aria-labelledby="partners-heading">
                     <div class="partners-heading"><p class="subsidy-eyebrow">OUR PARTNERS</p><h2 id="partners-heading">合作單位</h2><p>攜手產業與培訓夥伴，讓 AI 學習走進更多工作現場。</p></div>
@@ -1209,6 +1224,7 @@
                 AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
             </div>
             <p class="footer-text"><a href="#insights" onclick="showPage('insights')">AI 實戰觀點｜AI 工具、工作應用與實作指南</a></p>
+            <p class="footer-text"><a href="products.html">產品｜社群焦點・客情維護系統</a></p>
             
             <!-- 聯絡資訊 -->
             <div class="footer-contact">
@@ -1243,7 +1259,7 @@
     <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
 
     <!-- External JavaScript -->
-    <script src="subsidies.js"></script>
+    <script src="subsidies.js?v=20261214"></script>
     <script src="script.js?v=20261022-course-outline-3"></script>
 </body>
 </html>
