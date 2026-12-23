@@ -1,48 +1,31 @@
 // 課程資料最後更新時間: 2026/4/24 上午3:52:23
-function setInsightMeta(title, description) {
-    document.title = title;
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    if (descriptionMeta) descriptionMeta.content = description;
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = title;
-    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = title;
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.content = description;
-    const twitterDescription = document.querySelector('meta[property="twitter:description"]');
-    if (twitterDescription) twitterDescription.content = description;
-}
+// AI 課程頁內可直接連結的分類；#enterprise-training 為舊網址，保留相容
+const courseSectionIds = ['env-microsoft', 'env-google', 'enterprise-training'];
 
-function showInsightList(updateLocation = false) {
-    const list = document.querySelector('[data-insight-list]');
-    const view = document.querySelector('[data-insight-view]');
-    if (list) list.hidden = false;
-    if (view) view.hidden = true;
-    document.querySelectorAll('[data-insight-article]').forEach(article => { article.hidden = true; });
-    if (updateLocation) history.pushState({page: 'insights'}, '', '#insights');
-    setInsightMeta('AI 實戰觀點｜AI 工具、工作應用與實戰指南 - 智日未來科技 WisdomDaytech', '探索生成式 AI、AI Agent、流程自動化、數據分析、人資與行銷等實用教學與案例。');
-}
-
-function showInsightArticle(articleId, updateLocation = true) {
-    const list = document.querySelector('[data-insight-list]');
-    const view = document.querySelector('[data-insight-view]');
-    const selected = document.querySelector(`[data-insight-article="${articleId}"]`);
-    if (!list || !view || !selected) return;
-    list.hidden = true;
-    view.hidden = false;
-    document.querySelectorAll('[data-insight-article]').forEach(article => { article.hidden = article !== selected; });
-    const heading = selected.querySelector('h1');
-    const title = heading?.textContent || 'AI 實戰觀點';
-    const description = selected.dataset.description || title;
-    if (updateLocation) history.pushState({page: 'insights', articleId}, '', `#insights-${articleId}`);
-    setInsightMeta(`${title} - 智日未來科技 WisdomDaytech`, description);
-    window.scrollTo({top: 0, behavior: 'smooth'});
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus({preventScroll: true});
+function showCourseSection(sectionId) {
+    history.replaceState({page: sectionId}, '', `#${sectionId}`);
+    const scrollToSection = () => setTimeout(() => {
+        const section = document.getElementById(sectionId);
+        const header = document.querySelector('.header');
+        if (!section || !section.closest('.page-section.active')) return;
+        window.scrollTo({
+            top: section.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 24,
+            behavior: 'smooth'
+        });
+    }, 100);
+    // 直接開啟分類網址時，等頁面載入完成再捲動，避免被瀏覽器的捲動位置還原中斷
+    if (document.readyState === 'complete') scrollToSection();
+    else window.addEventListener('load', scrollToSection, { once: true });
 }
 
 // 頁面切換功能（用戶點擊觸發）
 function showPage(pageId) {
+    // AI 課程頁內的分類（微軟環境、Google 環境、企業客製與內訓）
+    if (courseSectionIds.includes(pageId)) {
+        showPage('corporate');
+        showCourseSection(pageId);
+        return;
+    }
     // 隱藏所有頁面
     const pages = document.querySelectorAll('.page-section');
     pages.forEach(page => page.classList.remove('active'));
@@ -52,7 +35,6 @@ function showPage(pageId) {
     if (targetPage) {
         targetPage.classList.add('active');
     }
-    if (pageId === 'insights') showInsightList();
     
     // 更新頁面標題
     updatePageTitle(pageId);
@@ -198,16 +180,12 @@ function handleScrollAnimations() {
 function handleUrlAndInit() {
     const hash = window.location.hash.substring(1); // 移除 #
 
-    if (hash.startsWith('insights-')) {
-        const articleId = hash.slice('insights-'.length);
-        if (document.querySelector(`[data-insight-article="${articleId}"]`)) {
-            showPageFromUrl('insights');
-            history.replaceState({page: 'insights', articleId}, '', `#insights-${articleId}`);
-            showInsightArticle(articleId, false);
-            return;
-        }
+    // 已下架的「企業常態課內訓包班」：舊連結導到企業客製與內訓
+    if (hash === 'course-enterprise-general') {
+        showPageFromUrl('enterprise-training');
+        return;
     }
-    
+
     if (hash.startsWith('course-')) {
         // 如果是課程頁面
         const courseId = hash.replace('course-', '');
@@ -216,7 +194,7 @@ function handleUrlAndInit() {
             showCourseDetail(courseId);
             return;
         }
-    } else if (hash && (['home', 'corporate', 'enterprise-training', 'consulting', 'about', 'insights'].includes(hash) || document.getElementById(hash)?.matches('.subsidy-page'))) {
+    } else if (hash && (['home', 'corporate', ...courseSectionIds, 'consulting', 'about'].includes(hash))) {
         // 如果是普通頁面
         showPageFromUrl(hash);
         return;
@@ -227,7 +205,12 @@ function handleUrlAndInit() {
 }
 
 // 從URL載入頁面（不觸發pushState避免重複）
-function showPageFromUrl(pageId) {
+function showPageFromUrl(pageId, hash = pageId) {
+    if (courseSectionIds.includes(pageId)) {
+        showPageFromUrl('corporate', pageId);
+        showCourseSection(pageId);
+        return;
+    }
     // 隱藏所有頁面
     const pages = document.querySelectorAll('.page-section');
     pages.forEach(page => page.classList.remove('active'));
@@ -237,7 +220,6 @@ function showPageFromUrl(pageId) {
     if (targetPage) {
         targetPage.classList.add('active');
     }
-    if (pageId === 'insights') showInsightList();
     
     // 更新頁面標題
     updatePageTitle(pageId);
@@ -252,8 +234,8 @@ function showPageFromUrl(pageId) {
     }
     
     // 確保URL有正確的hash
-    if (window.location.hash !== `#${pageId}`) {
-        history.replaceState({page: pageId}, '', `#${pageId}`);
+    if (window.location.hash !== `#${hash}`) {
+        history.replaceState({page: hash}, '', `#${hash}`);
     }
     
     // 滾動到頁面最上方
@@ -266,13 +248,12 @@ function showPageFromUrl(pageId) {
 // 更新導航活動狀態
 function updateNavActiveState(pageId) {
     closeNavigation();
-    const navPageId = pageId.startsWith('subsidy-') ? 'subsidies' : pageId;
     const navLinks = document.querySelectorAll('.nav-item a');
     navLinks.forEach(link => {
         link.classList.remove('active');
         // 檢查連結的onclick屬性
         const onclick = link.getAttribute('onclick');
-        if ((onclick && onclick.includes(`'${navPageId}'`)) || link.getAttribute('href') === `#${navPageId}`) {
+        if ((onclick && onclick.includes(`'${pageId}'`)) || link.getAttribute('href') === `#${pageId}`) {
             link.classList.add('active');
         }
     });
@@ -291,15 +272,9 @@ function updateCourseDetailNavState(courseId) {
     let mainNavSelector = '';
     let subNavSelector = '';
     
-    // 實體常態課程
-    if (Object.keys(courseData).filter(id => !id.startsWith('enterprise-')).includes(courseId)) {
-        mainNavSelector = 'a[onclick*="corporate"]';
-        subNavSelector = `a[data-course-id="${courseId}"]`;
-    }
-    // 企業內訓課程
-    else if (['enterprise-general', 'enterprise-custom'].includes(courseId)) {
-        mainNavSelector = 'a[onclick*="enterprise-training"]';
-        subNavSelector = `a[data-course-id="${courseId}"]`;
+    if (courseData[courseId]) {
+        mainNavSelector = '.nav-menu a[href="#corporate"]';
+        subNavSelector = `.nav-menu a[data-course-id="${courseId}"]`;
     }
     
     // 設置主選單高亮
@@ -324,28 +299,19 @@ function updatePageTitle(pageId, courseTitle = null) {
     const baseName = '智日未來科技 WisdomDaytech';
     const pageTitles = {
         'home': `${baseName} - AI 時代的科技教育領航者`,
-        'corporate': `實體常態課程 - ${baseName}`,
-        'enterprise-training': `企業內訓課程 - ${baseName}`,
+        'corporate': `AI 課程｜微軟環境・Google 環境・企業內訓 - ${baseName}`,
         'consulting': `自動化顧問服務 - ${baseName}`,
         'about': `關於我們 - ${baseName}`,
-        'insights': `AI 實戰觀點｜AI Agent、ChatGPT 與工作應用 - ${baseName}`,
         'course-detail': courseTitle ? `${courseTitle} - ${baseName}` : `課程詳細 - ${baseName}`
     };
     
-    const subsidyTitle = document.getElementById(pageId)?.dataset.pageTitle;
-    document.title = subsidyTitle ? `${subsidyTitle} - ${baseName}` : (pageTitles[pageId] || pageTitles['home']);
+    document.title = pageTitles[pageId] || pageTitles['home'];
 }
 
 // 瀏覽器前進/後退按鈕支援
 window.addEventListener('popstate', function(event) {
     if (event.state) {
-        if (event.state.page === 'insights') {
-            showPageFromUrl('insights');
-            if (event.state.articleId) {
-                history.replaceState({page: 'insights', articleId: event.state.articleId}, '', `#insights-${event.state.articleId}`);
-                showInsightArticle(event.state.articleId, false);
-            }
-        } else if (event.state.page === 'course-detail' && event.state.courseId) {
+        if (event.state.page === 'course-detail' && event.state.courseId) {
             showCourseDetail(event.state.courseId);
         } else {
             showPageFromUrl(event.state.page);
@@ -420,7 +386,7 @@ function updateScheduleSelection(courseId, selectedScheduleId = null) {
     if (!scheduleContainer) return;
     
     // 企業內訓課程不顯示時段選擇
-    if (courseId === 'enterprise-general' || courseId === 'enterprise-custom') {
+    if (courseId === 'enterprise-custom') {
         scheduleContainer.style.display = 'none';
         return;
     }
@@ -665,7 +631,7 @@ function sendEmailVerification() {
     // 獲取當前選擇的課程類型
     const courseSelect = document.getElementById('course-select');
     const selectedCourse = courseSelect ? courseSelect.value : '';
-    const isEnterpriseCourse = ['enterprise-general', 'enterprise-custom'].includes(selectedCourse);
+    const isEnterpriseCourse = selectedCourse === 'enterprise-custom';
     
     // 發送Email驗證碼到Google Apps Script
     const GOOGLE_SCRIPT_URL = REGISTRATION_API_URL;
@@ -789,8 +755,8 @@ function handleRegistrationSubmit(event) {
     const requiredFields = ['name', 'phone', 'email', 'course', 'verification-code'];
     const missingFields = requiredFields.filter(field => !data[field]);
     
-    // 對於實體常態課程，時段選擇是必填的
-    if (data.course && !['enterprise-general', 'enterprise-custom'].includes(data.course)) {
+    // 對於一般課程，時段選擇是必填的
+    if (data.course && data.course !== 'enterprise-custom') {
         if (!data.schedule) {
             missingFields.push('schedule');
         }
@@ -853,7 +819,7 @@ function handleRegistrationSubmit(event) {
     const submissionData = {
         ...data,
         action: 'submitRegistration',
-        courseType: ['enterprise-general', 'enterprise-custom'].includes(data.course) ? 'enterprise' : 'regular',
+        courseType: data.course === 'enterprise-custom' ? 'enterprise' : 'regular',
         timestamp: Date.now()
     };
     
@@ -908,34 +874,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Only intercept ordinary clicks; let the browser handle new-tab/window gestures.
     document.addEventListener('click', function(event) {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const insightOpen = event.target.closest('[data-open-insight]');
-        if (insightOpen) {
+        const sectionLink = event.target.closest('a[href^="#"]');
+        if (sectionLink && courseSectionIds.includes(sectionLink.hash.slice(1)) && !sectionLink.target) {
             event.preventDefault();
-            showInsightArticle(insightOpen.dataset.openInsight);
-            return;
-        }
-        if (event.target.closest('[data-insight-back]')) {
-            event.preventDefault();
-            showInsightList(true);
-            window.scrollTo({top: 0, behavior: 'smooth'});
-            return;
-        }
-        const insightTocLink = event.target.closest('.insights-article-shell a[href^="#"]');
-        const insightArticle = insightTocLink?.closest('[data-insight-article]');
-        const insightTarget = insightTocLink && document.getElementById(decodeURIComponent(insightTocLink.hash.slice(1)));
-        if (insightTocLink && insightArticle && insightTarget && insightArticle.contains(insightTarget)) {
-            event.preventDefault();
-            insightTarget.scrollIntoView({behavior: 'smooth', block: 'start'});
-            return;
-        }
-        const subsidyLink = event.target.closest('a[href="#subsidies"], a[href^="#subsidy-"]');
-        if (subsidyLink && (!subsidyLink.target || subsidyLink.target === '_self')) {
-            event.preventDefault();
-            const pageId = subsidyLink.hash.slice(1);
-            if (window.location.hash === subsidyLink.hash) showPageFromUrl(pageId);
-            else showPage(pageId);
-            document.querySelector('.page-section.active h1')?.setAttribute('tabindex', '-1');
-            document.querySelector('.page-section.active h1')?.focus({preventScroll: true});
+            showPage(sectionLink.hash.slice(1));
             return;
         }
         const link = event.target.closest('a[data-course-id]');
@@ -1067,8 +1009,262 @@ window.addEventListener('resize', function() {
     }
 });
 
+// AI 課程分類與排列順序（課程頁、上一堂／下一堂共用）
+const courseEnvironments = {
+    microsoft: ['ms-ai-basic', 'ms-ai-advanced', 'ms-ai-manager', 'ai-dashboard', 'microsoft-ai', 'microsoft-auto'],
+    google: ['ai-essential', 'ai-automation', 'ai-analytics', 'ai-communication', 'digital-media', 'human-resources', 'vibe-coding', 'cluade-master'],
+    enterprise: ['enterprise-custom']
+};
+
 // 課程資料庫
 const courseData = {
+    "ms-ai-basic": {
+        "title": "微軟 AI 工作流程自動化基礎班",
+        "subtitle": "Copilot × Prompt 設計 × AI Agent × Excel 自動化，一次打好基礎",
+        "description": "以 Microsoft Copilot 為核心，從生成式 AI 基礎、Prompt 設計到 AI Agent 與 Excel 自動化應用，協助學員掌握 AI 工具在日常工作的應用方式，提升文書處理、資料整理及行政作業效率。",
+        "audience": "希望運用 Microsoft Copilot 提升文書、資料整理及行政作業效率之同仁。",
+        "license": "無需額外授權軟體，使用 Microsoft 365 內建 Copilot。",
+        "image": "image/ms-ai-basic.jpg",
+        "durationText": "共6小時",
+        "time": "依開課公告",
+        "scheduleText": "開課日期待公告",
+        "location": "依開課公告",
+        "preparation": "請依開課通知準備可使用之設備與帳號。",
+        "mealNote": "供餐與午休安排依開課公告。",
+        "features": [
+            {
+                "title": "Copilot 日常應用",
+                "desc": "認識 Copilot 工具與情境，分析適合導入 AI 的日常作業。"
+            },
+            {
+                "title": "Prompt 設計實戰",
+                "desc": "用清楚的指令架構完成文書撰寫、會議紀錄與郵件摘要。"
+            },
+            {
+                "title": "專屬 AI 工作助理",
+                "desc": "建立 Copilot Agent，整合企業文件與知識庫。"
+            },
+            {
+                "title": "Excel 報表自動化",
+                "desc": "以 Copilot 輔助分析、生成 VBA，並偵測數據異常。"
+            }
+        ],
+        "schedule": [
+            {
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "1 小時",
+                "topic": "AI 發展趨勢與工作應用",
+                "content": "• AI 發展現況與企業應用趨勢\n• Microsoft Copilot 工具介紹與應用情境\n• AI 工作流程與日常作業應用分析"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "1.5 小時",
+                "topic": "Prompt 設定與生成式 AI 實戰",
+                "content": "• Prompt 設計技巧與指令架構\n• AI 輔助文書撰寫與資料整理\n• 會議紀錄、郵件摘要與資訊擷取\n• 生成式 AI 日常辦公情境實作"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "1.5 小時",
+                "topic": "Copilot AI Agent 智慧工作助理",
+                "content": "• Copilot Agent 建立與基本設定\n• Agent Instructions 指令設計\n• 整合企業文件與知識庫\n• 個人化工作助理建置與應用"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "2 小時",
+                "topic": "Excel AI 數據分析與自動化應用",
+                "content": "• Copilot 輔助 Excel 數據整理與分析\n• AI 輔助 VBA 程式碼生成\n• 報表自動化與資料處理\n• 數據異常偵測與智慧提醒應用"
+            }
+        ]
+    },
+    "ms-ai-advanced": {
+        "title": "微軟 AI 工作流程自動化進階班",
+        "subtitle": "Copilot Studio 智慧客服 × SharePoint 自動化 × Excel VBA 管理報表",
+        "description": "以 Microsoft Copilot Studio 與 Microsoft Office 為核心，透過 AI Agent 建置、企業資料整合及跨平台自動化應用，引導學員將工作流程導入 AI，完成實際工作流程優化專案，提升 AI 應用與流程改善能力。",
+        "audience": "具 Microsoft 365 基礎，欲建置 AI Agent 並整合企業資料與跨平台流程之工作者。",
+        "license": "主要應用 Microsoft Copilot Studio，課前需確認授權。",
+        "image": "image/ms-ai-advanced.jpg",
+        "durationText": "共6小時",
+        "time": "依開課公告",
+        "scheduleText": "開課日期待公告",
+        "location": "依開課公告",
+        "preparation": "請依開課通知準備可使用之設備與帳號。",
+        "mealNote": "供餐與午休安排依開課公告。",
+        "features": [
+            {
+                "title": "Outlook 智慧客服",
+                "desc": "用 Copilot Studio 建立 Agent，串接郵件並自動化客服回覆。"
+            },
+            {
+                "title": "SharePoint 知識庫",
+                "desc": "管理網站與文件庫，讓 Agent 取用企業知識與工具。"
+            },
+            {
+                "title": "自動收單與通知",
+                "desc": "串接 Teams／Outlook 通知，加入權限與人工審核。"
+            },
+            {
+                "title": "管理報表與簡報",
+                "desc": "以 VBA 跨檔案整合數據，自動產出 PowerPoint 管理簡報。"
+            }
+        ],
+        "schedule": [
+            {
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2 小時",
+                "topic": "Copilot Studio AI Agent 建置 Outlook 智慧客服",
+                "content": "• Copilot Studio Agent 建立與基本設定\n• Agent Tools 工具整合與應用\n• AI Agent 串接 Outlook 郵件與客服回覆自動化"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "2 小時",
+                "topic": "SharePoint 自動化",
+                "content": "• SharePoint 網站、文件庫與資料管理\n• Agent 串接 SharePoint 知識庫與 Tools\n• 自動收單與 Teams／Outlook 通知\n• 權限設定、人工審核與流程控管"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2 小時",
+                "topic": "Excel VBA 跨檔案整合與管理報表自動化",
+                "content": "• AI 輔助 VBA 程式碼生成與自動化開發\n• Excel 多工作表及跨活頁簿資料整合\n• Excel 數據分析、統計與圖表自動生成\n• VBA 串接 PowerPoint，自動產出管理簡報\n• 自動更新營運數據、績效報表與決策簡報"
+            }
+        ]
+    },
+    "ms-ai-manager": {
+        "title": "微軟 AI 工作流程進階重塑班",
+        "subtitle": "Power Automate 跨平台流程 × VBA 管理系統 × 互動式管理儀表板",
+        "description": "以主管管理與決策應用為核心，運用 Microsoft Copilot、Copilot Studio、SharePoint 及 Power Automate，打造主管專屬 AI 管理特助，將 AI 導入團隊任務追蹤、績效管理、數據分析與決策支援，協助主管掌握 AI 應用能力並提升團隊管理效率。",
+        "audience": "希望運用 AI 與自動化改善團隊任務追蹤、績效管理、數據分析及決策支援之主管。",
+        "license": "會應用 Microsoft Copilot Studio、Power Automate，課前需確認授權。",
+        "image": "image/ms-ai-manager.jpg",
+        "durationText": "共6～12小時",
+        "time": "依開課公告",
+        "scheduleText": "開課日期待公告",
+        "location": "依開課公告",
+        "preparation": "請依開課通知準備可使用之設備與帳號。",
+        "mealNote": "供餐與午休安排依開課公告。",
+        "features": [
+            {
+                "title": "主管自動化策略",
+                "desc": "盤點管理流程，把管理需求轉成可執行的自動化規劃。"
+            },
+            {
+                "title": "Power Automate 流程",
+                "desc": "串接 SharePoint、Teams、Outlook 與 OneDrive。"
+            },
+            {
+                "title": "VBA 管理系統",
+                "desc": "以 Copilot 輔助開發 KPI 計算與異常標示功能。"
+            },
+            {
+                "title": "互動式管理儀表板",
+                "desc": "視覺化團隊績效、工作進度與營運數據。"
+            }
+        ],
+        "schedule": [
+            {
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "1 小時",
+                "topic": "主管 AI 工作流程與自動化策略",
+                "content": "• AI 輔助管理工作流程盤點與問題分析\n• Power Automate 自動化架構與應用情境\n• 管理需求轉化為自動化系統的規劃方法"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "2～5 小時",
+                "topic": "Power Automate 跨平台流程自動化",
+                "content": "• Power Automate 自動化流程設計\n• 串接 SharePoint、Teams、Outlook 與 OneDrive\n• OneDrive 檔案自動整理與追蹤清單更新\n• 資料彙整生成與自動通知自動化"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2 小時",
+                "topic": "AI 輔助 Excel VBA 管理系統開發",
+                "content": "• Copilot 輔助 VBA 程式碼生成與功能開發\n• Excel 多工作表資料整合與自動化處理\n• 建立互動式管理介面與操作功能\n• 自動化數據統計、KPI 計算與異常標示\n• VBA 自動更新管理報表與圖表"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "1～4 小時",
+                "topic": "Excel 互動式管理儀表板實戰",
+                "content": "• 主管管理 Dashboard 介面設計\n• 團隊績效、工作進度與營運數據視覺化\n• 互動式篩選、條件查詢與動態圖表\n• AI 輔助儀表板功能擴充與管理應用"
+            }
+        ]
+    },
+    "ai-dashboard": {
+        "title": "AI 數據儀表板開發實戰班",
+        "subtitle": "ChatGPT × HTML × JavaScript，把 Excel 報表變成互動式管理儀表板",
+        "description": "透過企業 AI 應用案例與 AI 輔助程式開發，了解 AI 如何優化企業整體營運流程，並運用 ChatGPT 撰寫 HTML 與 JavaScript，開發專屬的企業數據分析儀表板。課程會整合日、週、月、季報等營運資料，建立可重複使用的本機數據分析工具，提升管理決策與營運效率。",
+        "audience": "希望用 AI 整合營運報表、建立數據儀表板並提升決策效率的主管、營運與數據分析人員。",
+        "image": "image/ai-dashboard.jpg",
+        "durationText": "共6～12小時",
+        "time": "依開課公告",
+        "scheduleText": "開課日期待公告",
+        "location": "依開課公告",
+        "preparation": "請攜帶可連網的筆記型電腦，並準備 ChatGPT 帳號。",
+        "mealNote": "供餐與午休安排依開課公告。",
+        "features": [
+            {
+                "title": "AI 企業應用案例",
+                "desc": "從跨部門流程與決策輔助案例，找出適合導入 AI 的環節。"
+            },
+            {
+                "title": "ChatGPT 輔助開發",
+                "desc": "把管理需求說清楚，讓 AI 協助寫出網頁工具。"
+            },
+            {
+                "title": "多報表資料整合",
+                "desc": "匯入多份 Excel／CSV，對應欄位並整合日、週、月、季報。"
+            },
+            {
+                "title": "互動式數據儀表板",
+                "desc": "製作 KPI 指標卡與圖表，動態篩選、比較並匯出結果。"
+            }
+        ],
+        "schedule": [
+            {
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "1 小時",
+                "topic": "AI 企業應用與智慧營運案例",
+                "content": "• AI 在企業整體營運與管理流程中的應用\n• AI Agent 與企業智慧助理應用情境\n• 跨部門工作流程自動化與資訊整合\n• AI 結合企業管理、數據分析及決策輔助實際案例\n• Microsoft Copilot 與 ChatGPT 企業應用介紹"
+            },
+            {
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "5～11 小時",
+                "topic": "ChatGPT 輔助開發與企業數據儀表板實戰",
+                "parts": [
+                    {
+                        "topic": "AI 輔助程式開發與系統規劃",
+                        "content": "• Vibe Coding AI 輔助開發概念\n• 透過 ChatGPT 將管理需求轉換為程式功能\n• 網頁工具（HTML／JavaScript）開發概念\n• Excel／CSV 資料讀取與解析\n• 建立基礎數據統計功能，呈現總銷售額、案件數量等結果"
+                    },
+                    {
+                        "topic": "多元報表資料整合與欄位對應",
+                        "content": "• 多份 Excel／CSV 報表匯入與資料整合\n• 不同報表格式及欄位名稱對應\n• 日報、週報、月報、季報資料整合\n• 依據指定條件進行資料分類、篩選及統計"
+                    },
+                    {
+                        "topic": "數據儀表板與視覺化介面開發",
+                        "content": "• 建立企業專屬數據儀表板介面\n• KPI 數據指標卡設計\n• 長條圖、折線圖、圓餅圖等視覺化呈現\n• 營運趨勢與不同期間數據比較"
+                    },
+                    {
+                        "topic": "儀表板進階功能與管理應用",
+                        "content": "• 自訂數據篩選條件與分析維度\n• 動態切換不同報表及統計期間\n• 客製化管理指標與圖表顯示\n• 數據異常、營運趨勢及管理資訊分析\n• 分析結果匯出與報表應用"
+                    },
+                    {
+                        "topic": "系統測試與功能優化",
+                        "content": "• AI 輔助程式測試與錯誤排除\n• 資料讀取及統計結果正確性驗證\n• 儀表板介面與操作流程優化\n• 建立可重複使用及自主擴充的地端數據分析工具"
+                    }
+                ]
+            }
+        ]
+    },
     "ai-essential": {
         "title": "人人都該會的生成式 AI 應用班",
         "subtitle": "一天掌握生成式 AI 與工作自動化入門",
@@ -1079,7 +1275,7 @@ const courseData = {
         "hours": 6,
         "originalPrice": 8000,
         "price": 5000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶可連網的筆記型電腦，並準備 Google 帳號。",
@@ -1103,25 +1299,18 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "生成式 AI 應用實戰",
-                "content": "• AI 發展現況\n• Prompt 設定技巧\n• 生成式 AI 實戰",
-                "period": "上午"
+                "content": "• AI 發展現況\n• Prompt 設定技巧\n• 生成式 AI 實戰"
             },
             {
-                "day": "第一天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第一天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "工作流程 AI 自動化初探",
-                "content": "• Google Apps Script 入門\n• 數據分析與提醒自動化\n• 自動化觸發條件設定",
-                "period": "下午"
+                "content": "• Google Apps Script 入門\n• 數據分析與提醒自動化\n• 自動化觸發條件設定"
             }
         ]
     },
@@ -1135,7 +1324,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶可連網的筆記型電腦，準備 Google、Make.com、LINE 官方帳號與 Grok 帳號。",
@@ -1159,46 +1348,32 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "GAS 複雜流程 AI 自動化",
-                "content": "• 多檔案間數據整合\n• 錯誤處理與例外管理\n• 流程測試與除錯",
-                "period": "上午"
+                "content": "• 多檔案間數據整合\n• 錯誤處理與例外管理\n• 流程測試與除錯"
             },
             {
-                "day": "第一天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第一天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "No-code 流程自動化",
-                "content": "• 跨平台資料串接處理\n• LINE 官方智能聊天機器人\n• 流程監控與維護",
-                "period": "下午"
+                "content": "• 跨平台資料串接處理\n• LINE 官方智能聊天機器人\n• 流程監控與維護"
             },
             {
-                "day": "第二天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "GAS AI 自動化平台系統",
-                "content": "• 報價單自動生成與紀錄\n• 客戶往來資訊紀錄管理\n• 自動化工具網站製作",
-                "period": "上午"
+                "content": "• 報價單自動生成與紀錄\n• 客戶往來資訊紀錄管理\n• 自動化工具網站製作"
             },
             {
-                "day": "第二天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第二天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "Grok 流程自動化",
-                "content": "• 關注主題與資料來源設定\n• 每日新知摘要與分類\n• 情報彙整、排程與通知",
-                "period": "下午"
+                "content": "• 關注主題與資料來源設定\n• 每日新知摘要與分類\n• 情報彙整、排程與通知"
             }
         ]
     },
@@ -1212,7 +1387,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶可連網的筆記型電腦，並準備 Google 帳號。",
@@ -1236,46 +1411,32 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "數據分析法則與資料前處理",
-                "content": "• 數據分析法則與指標設定\n• AI 輔助資料清理與格式統一\n• 資料品質檢查與結果驗證",
-                "period": "上午"
+                "content": "• 數據分析法則與指標設定\n• AI 輔助資料清理與格式統一\n• 資料品質檢查與結果驗證"
             },
             {
-                "day": "第一天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第一天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "非結構化資料轉結構化報表",
-                "content": "• 主觀資料轉結構化報表\n• 輿情分類與主題比較\n• 重點摘要與行動建議",
-                "period": "下午"
+                "content": "• 主觀資料轉結構化報表\n• 輿情分類與主題比較\n• 重點摘要與行動建議"
             },
             {
-                "day": "第二天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "GAS 專業視覺化與圖表儀表板",
-                "content": "• 圖表選型與視覺化設計\n• GAS 儀表板製作\n• 數據更新與互動呈現",
-                "period": "上午"
+                "content": "• 圖表選型與視覺化設計\n• GAS 儀表板製作\n• 數據更新與互動呈現"
             },
             {
-                "day": "第二天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第二天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "Google Slides 自動化報告生成",
-                "content": "• 將分析結果與圖表整合至簡報\n• 以 GAS 自動生成報告\n• 決策重點整理與成果展示",
-                "period": "下午"
+                "content": "• 將分析結果與圖表整合至簡報\n• 以 GAS 自動生成報告\n• 決策重點整理與成果展示"
             }
         ]
     },
@@ -1289,7 +1450,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶筆電，準備 Google、Make.com、LINE 官方帳號與 Ragic 帳號。",
@@ -1313,44 +1474,30 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "AI 營運資料智能與規則分析",
-                "content": "• 多資料來源整合判斷\n• 庫存與銷售異常通知系統\n• 即時營運監控與自動提醒",
-                "period": "上午"
+                "content": "• 多資料來源整合判斷\n• 庫存與銷售異常通知系統\n• 即時營運監控與自動提醒"
             },
             {
-                "day": "第一天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第一天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "業務通訊自動化助理",
-                "content": "• GAS 串接 LINE 與 Google Sheets\n• 客戶資訊記錄與洽談狀態追蹤\n• 聯繫排程與自動提醒",
-                "period": "下午"
+                "content": "• GAS 串接 LINE 與 Google Sheets\n• 客戶資訊記錄與洽談狀態追蹤\n• 聯繫排程與自動提醒"
             },
             {
-                "day": "第二天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "ERP 與 GAS API 串接",
                 "content": "• 建構企業營運資料庫\n• 理解 API 串接流程\n• 抓取與同步營運資料"
             },
             {
-                "day": "第二天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第二天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "ERP／CRM 營運自動化實戰",
                 "content": "• 安全庫存預警與採購單自動建立\n• 營運智慧分析與自動化儀錶板\n• 營運異常 LINE 通知"
             }
@@ -1367,7 +1514,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶筆電，準備 Google 帳號；社群實作需具管理權限的 FB 粉專／IG 帳號。",
@@ -1391,46 +1538,32 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "AI 影片生成與製作流程",
-                "content": "• 體驗 AI 影片生成 App\n• 影片製作流程拆解\n• 腳本、素材與鏡頭規劃",
-                "period": "上午"
+                "content": "• 體驗 AI 影片生成 App\n• 影片製作流程拆解\n• 腳本、素材與鏡頭規劃"
             },
             {
-                "day": "第一天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第一天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "爆款影片 Prompt 與 AI Agent 設定",
-                "content": "• AI 生圖 Prompt 設計\n• AI 生影 Prompt 設計\n• 建立提示詞生成 AI Agent 並迭代影片",
-                "period": "下午"
+                "content": "• AI 生圖 Prompt 設計\n• AI 生影 Prompt 設計\n• 建立提示詞生成 AI Agent 並迭代影片"
             },
             {
-                "day": "第二天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "虛擬主播產品推廣與新聞蒐集",
-                "content": "• 病毒式虛擬主播產品推廣短片實作\n• GAS 新聞蒐集自動化\n• 整理新聞並轉換為創作素材",
-                "period": "上午"
+                "content": "• 病毒式虛擬主播產品推廣短片實作\n• GAS 新聞蒐集自動化\n• 整理新聞並轉換為創作素材"
             },
             {
-                "day": "第二天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第二天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "FB／IG 社群經營自動化",
-                "content": "• FB、IG 自動回覆機制\n• FB 粉專自動發布配圖貼文\n• 發布流程測試與內容審核",
-                "period": "下午"
+                "content": "• FB、IG 自動回覆機制\n• FB 粉專自動發布配圖貼文\n• 發布流程測試與內容審核"
             }
         ]
     },
@@ -1445,7 +1578,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶可連網的筆記型電腦，並準備 Google 帳號。",
@@ -1469,44 +1602,30 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "AI 人資系統建構與智慧招募",
                 "content": "• AI 輔助 GAS 後端與 HTML 前端建構\n• 履歷表單與 Google Sheets 串接\n• AI 職缺匹配、評分與篩選"
             },
             {
-                "day": "第一天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第一天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "智慧 AI 排班系統實作",
                 "content": "• 依人力資源與排規班則自動設計排班\n• 勞基法規與員工偏好計算邏輯\n• 一鍵產出與呈現動態排班結果"
             },
             {
-                "day": "第二天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "Vibe Coding 績效考核系統開發",
                 "content": "• 用自然語言設計員工自評與主管多級審核流程\n• 建立 RWD 考評表單、動態評分與評語介面\n• 依員工／主管身分切換介面與可視權限"
             },
             {
-                "day": "第二天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第二天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "權限簽核與考核薪資計算",
                 "content": "• 多級簽核流程與資料權限控管\n• 考核績效與薪資計算\n• 系統整合、權限測試與部署"
             }
@@ -1523,7 +1642,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶筆電，並準備 AI 與 Cloudflare 帳號；第二天需使用付費 AI 帳號。",
@@ -1547,46 +1666,32 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "3D 智慧倉儲貨物裝載系統",
                 "content": "• 認識 Vibe Coding 與自然語言開發\n• 掌握軟體開發流程規範\n• 實作 3D 貨物裝載與配置"
             },
             {
-                "day": "第一天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第一天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "手機 APP 開發",
                 "content": "• 實作手機應用程式開發\n• 初探手機環境設定與開發工具\n• 即時預覽、除錯與迭代"
             },
             {
-                "day": "第二天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "全端 APP 系統開發",
-                "content": "• OCR 收據整合系統\n• 前後端整合運作\n• API 設計與串接技巧",
-                "period": "上午"
+                "content": "• OCR 收據整合系統\n• 前後端整合運作\n• API 設計與串接技巧"
             },
             {
-                "day": "第二天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第二天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "全端訂餐系統開發",
-                "content": "• 會員訂餐系統開發\n• 建立 Supabase 資料庫與會員驗證\n• 專案部署與環境變數設定",
-                "period": "下午"
+                "content": "• 會員訂餐系統開發\n• 建立 Supabase 資料庫與會員驗證\n• 專案部署與環境變數設定"
             }
         ]
     },
@@ -1600,7 +1705,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶可執行 VBA 的桌面版 Office 筆電，準備 Microsoft、Copilot 與 Make.com 帳號。",
@@ -1624,46 +1729,32 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "Copilot 與簡單任務 Agent",
-                "content": "• Copilot 介紹、能力與限制\n• 簡單任務 Agent 設定\n• 客訴信回覆情境實作",
-                "period": "上午"
+                "content": "• Copilot 介紹、能力與限制\n• 簡單任務 Agent 設定\n• 客訴信回覆情境實作"
             },
             {
-                "day": "第一天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第一天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "Make.com 與 Microsoft 資料自動化",
-                "content": "• 簡易數據處理自動化\n• Outlook 與 OneDrive 授權存取\n• RAG 知識庫檢索與郵件結果回傳",
-                "period": "下午"
+                "content": "• 簡易數據處理自動化\n• Outlook 與 OneDrive 授權存取\n• RAG 知識庫檢索與郵件結果回傳"
             },
             {
-                "day": "第二天",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "Copilot 輔助跨檔案 VBA",
-                "content": "• 以 Copilot 撰寫與除錯 VBA\n• 跨檔案數據整合與分析\n• 工作流程自動化",
-                "period": "上午"
+                "content": "• 以 Copilot 撰寫與除錯 VBA\n• 跨檔案數據整合與分析\n• 工作流程自動化"
             },
             {
-                "day": "第二天",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點",
-                "period": "中午"
-            },
-            {
-                "day": "第二天",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "PowerPoint 模板與錨點簡報生成",
-                "content": "• 設計固定樣式 PPT 模板與內容錨點\n• 將分析結果寫入指定版位\n• 自動生成簡報並檢查格式",
-                "period": "下午"
+                "content": "• 設計固定樣式 PPT 模板與內容錨點\n• 將分析結果寫入指定版位\n• 自動生成簡報並檢查格式"
             }
         ]
     },
@@ -1678,7 +1769,7 @@ const courseData = {
         "image": "image/microsoft-auto.png",
         "days": 2,
         "hours": 12,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請準備可使用的 Microsoft 365 帳號與筆電。確認 Copilot Studio、Power Automate 是已授權及可用狀態。",
@@ -1702,44 +1793,30 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "Copilot Studio Agent 與團隊知識管理",
                 "content": "• 認識 Copilot 與 Copilot Studio 的差異\n• 設定 AI Agent、指示與知識來源\n• 建置團隊知識管理系統（KAS）"
             },
             {
-                "day": "第一天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第一天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "Outlook 智慧客服與 SharePoint 自動化",
                 "content": "• 延伸 Agent 串接 Outlook，草擬客服回信\n• SharePoint 網站、文件庫與管理技巧\n• 自動收單並通知 Teams／Outlook"
             },
             {
-                "day": "第二天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "Copilot Studio 工具與 Power Automate 入門",
                 "content": "• 串接 SharePoint 主題與 Agent tools\n• 設定權限、人工審核與流程控管\n• 認識 Power Automate 雲端流程"
             },
             {
-                "day": "第二天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第二天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "Power Automate 跨平台與報表實戰",
                 "content": "• 串接 SharePoint、Teams、Outlook 與 OneDrive\n• 自動整理 OneDrive 檔案並更新追蹤清單\n• 自動彙整資料並生成分析報表"
             }
@@ -1756,7 +1833,7 @@ const courseData = {
         "hours": 12,
         "originalPrice": 16000,
         "price": 10000,
-        "time": "09:30–16:30（12:00–13:00 午休）",
+        "time": "依開課公告",
         "scheduleText": "開課日期待公告",
         "location": "依開課公告",
         "preparation": "請攜帶筆電，兩天皆需擁有付費 AI 帳號（Claude 或可使用 Codex 的帳號）。課程以 Chat、Cowork、Code 三個學習面向安排實作。",
@@ -1776,76 +1853,44 @@ const courseData = {
         ],
         "schedule": [
             {
-                "day": "第一天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 1 單元",
+                "time": "2.5 小時",
                 "topic": "Chat：用 Claude/Codex 把需求說清楚",
                 "content": "• Claude/Codex 操作與需求描述\n• 文案撰寫、資料摘要與方案整理\n• 追問、修正與常用指令建立"
             },
             {
-                "day": "第一天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第一天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 2 單元",
+                "time": "3.5 小時",
                 "topic": "Cowork：讓 AI 協作處理日常工作",
                 "content": "• 任務拆解與資料蒐集整理\n• Excel、Word 與簡報協作\n• 成果檢查與工作流程建立"
             },
             {
-                "day": "第二天",
-                "period": "上午",
-                "time": "09:30-12:00",
+                "day": "課程綱要",
+                "period": "第 3 單元",
+                "time": "2.5 小時",
                 "topic": "Code：用 Claude Code／Codex 做出第一個工具",
                 "content": "• 工作小工具需求與功能規劃\n• Claude Code／Codex 工具雛形實作\n• 專案規則與修改方式設定"
             },
             {
-                "day": "第二天",
-                "period": "中午",
-                "time": "12:00-13:00",
-                "topic": "中午用餐與午休",
-                "content": "本課程中午提供餐點"
-            },
-            {
-                "day": "第二天",
-                "period": "下午",
-                "time": "13:00-16:30",
+                "day": "課程綱要",
+                "period": "第 4 單元",
+                "time": "3.5 小時",
                 "topic": "Code 實戰：把工具改到能用並展示成果",
                 "content": "• 工作小工具功能整合與介面調整\n• 測試、除錯與 AI 協作修正\n• 成果展示與工作情境應用"
             }
         ]
     }
 ,
-    'enterprise-general': {
-        title: '企業常態課內訓包班',
-        mealNote: '由企業提供中餐，午休時段依企業課程安排。',
-        subtitle: '根據常態課程內容，提供企業內部培訓課程',
-        description: '本課程將我們現有的常態課程內容調整為企業內部培訓版本，讓企業員工能夠在熟悉的環境中學習 AI 技能，提升整體團隊的數位化能力。',
-        image: 'image/enterprise-training-generally.png',
-        features: [
-            { title: '常態課程內容', desc: '基於現有實體常態課程，調整為企業內訓版本' },
-            { title: '團隊學習', desc: '適合企業內部團隊一起學習，提升協作效率' },
-            { title: '彈性時間', desc: '可根據企業需求安排上課時間' },
-            { title: '實務應用', desc: '結合企業實際業務場景進行教學' }
-        ],
-        schedule: [
-            { day: '詳細課程細節可參考', time: '', topic: '', content: '' }
-        ],
-        additionalInfo: {
-            buttonText: '實體常態課程',
-            buttonLink: '#corporate'
-        }
-    },
     'enterprise-custom': {
-        title: '客製化企業內訓包班',
+        title: '企業客製化課程',
         mealNote: '由企業提供中餐，午休時段依企業課程安排。',
-        subtitle: '根據企業特定需求，提供完全客製化的內部培訓課程',
-        description: '本課程專為企業量身打造，根據企業的產業特性、業務需求、技術水準等因素，設計完全客製化的 AI 培訓方案，確保每位員工都能掌握最適合的 AI 技能。',
-        image: 'image/enterprise-training-customization.png',
+        subtitle: '依據企業需求量身打造，內容、工具與時數都能彈性調整',
+        description: '本課程專為企業量身打造。我們先了解企業的產業特性、工作流程、使用環境（Microsoft 或 Google）與學員程度，再規劃課程主題、實作案例與上課時數。從數小時的主題工作坊到多天的系列培訓都能安排，讓每個部門學到真正用得上的 AI 技能。',
+        audience: '想把 AI 導入實際工作流程，需要依部門、職務或使用環境規劃課程的企業與團隊。',
+        durationText: '時數彈性，依企業需求安排',
+        image: 'image/enterprise-custom.jpg',
         features: [
             { title: '需求分析', desc: '深入了解企業業務流程與 AI 應用需求' },
             { title: '客製化設計', desc: '根據企業特性設計專屬培訓內容' },
@@ -1853,10 +1898,10 @@ const courseData = {
             { title: '持續支援', desc: '提供培訓後的技術支援與諮詢服務' }
         ],
         schedule: [
-            { day: '需求調研', time: '1-2週', topic: '企業現況分析', content: '• 業務流程與 AI 應用機會盤點\n• 員工技能評估\n• 培訓需求確認' },
-            { day: '課程設計', time: '2-3週', topic: '客製化方案制定', content: '• 課程內容與教學方式規劃\n• 教材準備\n• 評估機制建立' },
-            { day: '培訓執行', time: '依需求', topic: '分階段培訓實施', content: '• 基礎概念與實務操作演練\n• 專案實作指導\n• 成果驗收' },
-            { day: '後續支援', time: '持續', topic: '技術支援與優化', content: '• 問題諮詢與進階應用指導\n• 成效追蹤評估\n• 持續改進建議' }
+            { day: '合作流程', period: '第 1 階段', time: '1～2 週', topic: '需求調研與現況分析', content: '• 業務流程與 AI 應用機會盤點\n• 員工技能評估\n• 培訓需求確認' },
+            { day: '合作流程', period: '第 2 階段', time: '2～3 週', topic: '課程設計與方案制定', content: '• 課程內容與教學方式規劃\n• 教材準備\n• 評估機制建立' },
+            { day: '合作流程', period: '第 3 階段', time: '時數彈性', topic: '分階段培訓執行', content: '• 基礎概念與實務操作演練\n• 專案實作指導\n• 成果驗收' },
+            { day: '合作流程', period: '第 4 階段', time: '持續', topic: '後續支援與優化', content: '• 問題諮詢與進階應用指導\n• 成效追蹤評估\n• 持續改進建議' }
         ]
     }
 };
@@ -2120,7 +2165,7 @@ function formatScheduleText(date1, date2) {
 // 生成課程詳細頁面的時段區段
 function generateCourseScheduleSection(courseId) {
     // 企業內訓課程不顯示時段選擇
-    if (courseId === 'enterprise-general' || courseId === 'enterprise-custom') {
+    if (courseId === 'enterprise-custom') {
         return '';
     }
     
@@ -2283,8 +2328,9 @@ let currentDetailCourseId = null;
 let courseSwitchTimer;
 
 function getCourseNeighbors(courseId) {
-    const enterprise = courseId.startsWith('enterprise-');
-    const ids = Object.keys(courseData).filter(id => id.startsWith('enterprise-') === enterprise);
+    const ids = courseId.startsWith('enterprise-')
+        ? courseEnvironments.enterprise
+        : [...courseEnvironments.microsoft, ...courseEnvironments.google];
     const index = ids.indexOf(courseId);
     return { previous: ids[index - 1], next: ids[index + 1], index, total: ids.length };
 }
@@ -2298,6 +2344,7 @@ function getPaidAiNotice(course, compact = false) {
 
 function renderCourseSwitcher(courseId) {
     const neighbors = getCourseNeighbors(courseId);
+    if (neighbors.total < 2) return '';
     const link = (id, direction) => id ? `
         <a class="course-switch-link" href="#course-${id}" data-course-id="${id}" data-course-step="${direction}" aria-label="${direction === 'previous' ? '上一堂課程' : '下一堂課程'}：${courseData[id].title}" aria-describedby="course-navigation-hint" title="${courseData[id].title}">
             <span class="course-switch-arrow" aria-hidden="true">${direction === 'previous' ? '←' : '→'}</span>
@@ -2397,6 +2444,63 @@ function initializeCourseSwipe() {
     content.addEventListener('lostpointercapture', reset);
 }
 
+// 課程安排表格列；單元內有多個主題時（parts），共用同一格單元與時數
+function renderSessionRows(session) {
+    const timeCell = rows => `<td${rows > 1 ? ` rowspan="${rows}"` : ''} style="text-align: center;">${session.period ? `<strong>${session.period}</strong><br>` : ''}${session.time}</td>`;
+    const contentCells = item => `
+        <td style="text-align: center;"><strong>${item.topic}</strong></td>
+        <td style="text-align: center; white-space: pre-line;">${item.content}</td>`;
+    if (!session.parts) return `<tr>${timeCell(1)}${contentCells(session)}</tr>`;
+    return `<tr>${timeCell(session.parts.length + 1)}<td colspan="2" class="course-unit-title"><strong>${session.topic}</strong></td></tr>`
+        + session.parts.map(part => `<tr class="course-unit-part">${contentCells(part)}</tr>`).join('');
+}
+
+// 各環境的課程地圖，依建議學習順序排列
+const courseMaps = {
+    microsoft: {
+        title: '微軟環境課程地圖',
+        stages: [
+            { name: '入門基礎', courses: ['ms-ai-basic'] },
+            { name: '進階實作', courses: ['ms-ai-advanced', 'microsoft-ai'] },
+            { name: '全面整合', courses: ['microsoft-auto'] },
+            { name: '管理決策', courses: ['ai-dashboard', 'ms-ai-manager'] }
+        ]
+    },
+    google: {
+        title: 'Google 環境課程地圖',
+        stages: [
+            { name: '入門基礎', courses: ['ai-essential'] },
+            { name: '職能應用', courses: ['ai-automation', 'ai-analytics', 'ai-communication', 'digital-media', 'human-resources'] },
+            { name: '開發與 AI Agent', courses: ['vibe-coding', 'cluade-master'] }
+        ]
+    }
+};
+
+function renderCourseMap(courseId) {
+    const environment = Object.keys(courseMaps).find(key => courseEnvironments[key].includes(courseId));
+    const maps = environment ? [courseMaps[environment]] : Object.values(courseMaps);
+    let intro = '有的！企業課程可以依團隊的使用環境與程度，從下面的課程地圖挑選或組合內容。';
+    if (environment) {
+        const stages = courseMaps[environment].stages;
+        const next = stages[stages.findIndex(stage => stage.courses.includes(courseId)) + 1];
+        intro = next
+            ? `有的！建議下一步進入「${next.name}」階段，${next.courses.length > 1 ? '再依工作需求選擇適合的課程' : `學習「${courseData[next.courses[0]].title}」`}。`
+            : '這門課已經是課程地圖的最後階段。你可以選修其他課程補強，或由我們依企業需求規劃客製化課程。';
+    }
+    return `<p class="course-map-intro">${intro}</p>` + maps.map(map => `
+        <div class="course-map">
+            <h5>${map.title}</h5>
+            <ol>${map.stages.map((stage, index) => `
+                <li>
+                    <strong><span>${index + 1}</span>${stage.name}</strong>
+                    ${stage.courses.map(id => id === courseId
+                        ? `<span class="course-map-item current" aria-current="true">${courseData[id].title}<small>目前課程</small></span>`
+                        : `<a class="course-map-item" href="#course-${id}" data-course-id="${id}">${courseData[id].title}</a>`).join('')}
+                </li>`).join('')}
+            </ol>
+        </div>`).join('');
+}
+
 // 顯示課程詳細頁面
 function showCourseDetail(courseId) {
     resetCourseToolbar();
@@ -2420,12 +2524,12 @@ function showCourseDetail(courseId) {
     }
     
     // 簡化邏輯：根據課程類型直接設置返回頁面
-    // 企業內訓課程永遠返回企業內訓頁面
-    if (['enterprise-general', 'enterprise-custom'].includes(courseId)) {
-        window.lastCourseSourcePage = 'enterprise-training';
+    // 企業內訓課程返回 AI 課程頁
+    if (courseId === 'enterprise-custom') {
+        window.lastCourseSourcePage = 'corporate';
         window.isFromHomeTable = false;
     } 
-    // 實體常態課程：根據當前頁面和點擊來源判斷
+    // 一般課程：根據當前頁面和點擊來源判斷
     else if (Object.keys(courseData).filter(id => !id.startsWith('enterprise-')).includes(courseId)) {
         // 檢查是否從首頁的課程表格點擊
         const courseLink = document.querySelector(`#home a[data-course-id="${courseId}"]`);
@@ -2479,7 +2583,7 @@ function showCourseDetail(courseId) {
             <h1 class="course-title">${course.title}</h1>
             <p class="course-subtitle">${course.subtitle}</p>
             <div class="price-section">
-                ${courseId === 'enterprise-general' || courseId === 'enterprise-custom' ? 
+                ${courseId === 'enterprise-custom' ? 
                     '<span style="color: var(--muted); font-weight: 600; font-size: 1.5rem;">依需求報價</span>' :
                     course.price == null ?
                     '<span style="color: var(--muted); font-weight: 600; font-size: 1.2rem;">課程費用請洽官方 LINE</span>' :
@@ -2495,7 +2599,8 @@ function showCourseDetail(courseId) {
             <p>${course.description}</p>
             ${course.audience ? `<p class="course-audience"><strong>適合對象：</strong>${course.audience}</p>` : ''}
             ${course.preparation ? `<p class="course-preparation"><strong>課前準備：</strong>${course.preparation}</p>` : ''}
-            ${course.paidAiDays ? `<p class="course-paid-ai-note"><strong>AI 帳號需求：</strong>${getPaidAiNotice(course)}</p>` : ''}
+            ${course.license ? `<p class="course-paid-ai-note"><strong>授權軟體：</strong>${course.license}</p>` : ''}
+            ${course.paidAiDays ? `<p class="course-paid-ai-note"><strong>${course.paidAiNotice ? '授權軟體' : 'AI 帳號需求'}：</strong>${getPaidAiNotice(course).replace('第二天', '第二天（第 3、4 單元）')}</p>` : ''}
         </div>
 
         <div class="course-features">
@@ -2508,8 +2613,8 @@ function showCourseDetail(courseId) {
         </div>
 
         <div class="course-schedule">
-            <h3><i class="fas fa-calendar-alt"></i> 課程安排${course.days ? `（${course.days}天共${course.hours}小時）` : ''}</h3>
-            ${course.mealNote ? `<p class="course-preparation course-meal-note"><strong>中午用餐與午休：</strong>${course.mealNote}</p>` : ''}
+            <h3><i class="fas fa-calendar-alt"></i> 課程安排${course.durationText ? `（${course.durationText}）` : course.days ? `（${course.days}天共${course.hours}小時）` : ''}</h3>
+            <p class="course-preparation course-meal-note"><strong>中午用餐與午休：</strong>${course.mealNote || '本課程中午提供餐點。'}</p>
             <table class="schedule-table">
                 <thead>
                     <tr>
@@ -2531,11 +2636,7 @@ function showCourseDetail(courseId) {
                                     </a>
                                 </td>
                             </tr>` : 
-                            `<tr>
-                                <td style="text-align: center;">${session.period ? `<strong>${session.period}</strong><br>` : ''}${session.time}</td>
-                                <td style="text-align: center;"><strong>${session.topic}</strong></td>
-                                <td style="text-align: center; white-space: pre-line;">${session.content}</td>
-                            </tr>`
+                            renderSessionRows(session)
                         }
                     `).join('')}
                 </tbody>
@@ -2637,7 +2738,7 @@ function showCourseDetail(courseId) {
                 
                 <div style="margin-bottom: 1.5rem;">
                     <h4 style="color: #667eea; margin-bottom: 0.5rem;"><i class="fas fa-graduation-cap" style="margin-right: 0.5rem;"></i>上完這門課後有進階課程嗎？</h4>
-                    <p style="color: var(--text-secondary); margin-left: 1.5rem;">有的！我們提供完整的學習路徑，建議按照目前課程順序：人人都該會的生成式 AI 應用班 → 依工作需求選修工作流程、數據分析、商務營運、自媒體、人資、Vibe Coding、Microsoft 或 Claude/Codex 課程，逐步掌握 AI 應用與實務操作，讓你能更智慧的過好未來每一日！</p>
+                    ${renderCourseMap(courseId)}
                 </div>
             </div>
         </div>

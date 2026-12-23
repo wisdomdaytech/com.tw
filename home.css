@@ -1,0 +1,98 @@
+/* 首頁版面（index.html 的 #home 區塊；按鈕與產品示意畫面在 products.css） */
+#home { padding: 0 0 4.5rem; }
+.hx h1, .hx h2, .hx h3 { color: var(--text); text-wrap: balance; }
+.hx p { text-wrap: pretty; }
+.hx-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: stretch; min-height: min(620px, calc(100vh - 68px)); }
+.hx-hero-text { display: flex; flex-direction: column; justify-content: center; padding: 4rem 4rem 4rem max(20px, calc((100vw - 1160px) / 2)); }
+.hx-hero h1 { font-size: clamp(2.3rem, 1.1rem + 3.5vw, 4.1rem); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.hx-hero p { margin: 1.4rem 0 2rem; font-size: 1.15rem; line-height: 1.9; color: var(--text-secondary); max-width: 30em; }
+.hx-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; display: block; min-height: 0; border-radius: 28px 0 0 28px; }
+.hx-hero figure { position: relative; margin: 0; min-height: 0; overflow: hidden; }
+.hx-hero figure img { position: absolute; inset: 0; }
+.hx-section { margin-top: clamp(4.5rem, 9vw, 7.5rem); }
+.hx-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-bottom: 2.25rem; }
+.hx-head h2 { font-size: clamp(1.7rem, 1.1rem + 2vw, 2.5rem); line-height: 1.35; }
+.hx-head p { margin-top: .4rem; color: var(--text-secondary); font-size: 1.05rem; }
+/* 選課入口 */
+.hx-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--accent); }
+.hx-path { display: flex; flex-direction: column; padding: 2rem 2rem 1.75rem; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: background-color .2s; }
+.hx-path:first-child { padding-left: 0; }
+.hx-path + .hx-path { border-left: 1px solid var(--line); }
+.hx-path:hover h3 { color: var(--accent); }
+.hx-path i { font-size: 1.5rem; color: var(--accent); }
+.hx-path h3 { margin-top: 1.1rem; font-size: 1.45rem; line-height: 1.4; }
+.hx-path p { margin: .5rem 0 1.5rem; color: var(--text-secondary); line-height: 1.85; }
+.hx-path span { margin-top: auto; color: var(--accent); font-weight: 600; }
+/* 產品 */
+.hx-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+.hx-product { display: flex; flex-direction: column; color: var(--text); text-decoration: none; }
+.hx-stage { height: 350px; padding: 2.25rem 0 0 2.25rem; border-radius: 20px; overflow: hidden; background: var(--tint); }
+.hx-stage .mock-wrap { width: 780px; transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
+.hx-stage .mock { min-height: 400px; }
+.hx-product:hover .mock-wrap { transform: translateY(-6px); }
+.hx-product h3 { margin-top: 1.4rem; font-size: 1.45rem; }
+.hx-product p { margin: .35rem 0 .7rem; color: var(--text-secondary); }
+.hx-product > span { color: var(--pc); font-weight: 600; margin-top: auto; }
+.hx-stage .sf .mock-body { padding-right: 0; }
+.hx-stage .mock-phone { display: none; }
+/* 合作單位 */
+.hx-partners { display: grid; grid-template-columns: 1fr repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: center; }
+.hx-partners h2 { font-size: 1.25rem; }
+.hx-partners a { display: flex; align-items: center; justify-content: center; height: 92px; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.hx-partners a > img { max-width: 100%; max-height: 58px; object-fit: contain; }
+/* 內訓邀請 */
+.hx-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: var(--surface); }
+.hx-cta img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; display: block; }
+.hx-cta > div { padding: clamp(2rem, 5vw, 4rem); align-self: center; }
+.hx-cta h2 { font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.3rem); line-height: 1.35; }
+.hx-cta p { margin: .9rem 0 1.75rem; color: var(--text-secondary); line-height: 1.9; }
+.hx .home-insights-grid { gap: 2rem; }
+
+@media (max-width: 1000px) {
+  .hx-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hx-hero-text { padding: 3rem 20px 2.25rem; }
+  .hx-hero figure { height: clamp(250px, 48vw, 440px); margin: 0 20px; border-radius: 20px; }
+  .hx-hero img { border-radius: 20px; }
+  .hx-partners { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hx-partners h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .hx-paths, .hx-products, .hx-cta { grid-template-columns: minmax(0, 1fr); }
+  .hx-path, .hx-path:first-child { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 1.4rem 0; }
+  .hx-path + .hx-path { border-left: 0; }
+  .hx-path i { margin-top: .25rem; }
+  .hx-path h3 { margin: 0; font-size: 1.25rem; }
+  .hx-path :is(p, span) { grid-column: 2; }
+  .hx-path p { margin: .3rem 0 .6rem; }
+  .hx-stage { height: 270px; padding: 1.5rem 0 0 1.5rem; }
+  .hx-partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hx-cta img { min-height: 0; aspect-ratio: 16 / 10; }
+  .hx-hero p { font-size: 1.05rem; margin: 1rem 0 1.5rem; }
+}
+
+/* 關於我們（index.html 的 #about 區塊；版面共用 products.css 的 .px） */
+#about { padding: 0; }
+.ab { --tint: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+[data-theme="light"] .ab { --tint: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.ab .px-hero { align-items: center; }
+.ab-photo { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 62%; border-radius: 24px; }
+.ab-teacher { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.5rem 4.5rem; align-items: center; }
+.ab-portrait { display: flex; align-items: flex-end; justify-content: center; align-self: stretch; padding: 2rem 1.5rem 0; border-radius: 24px; background: var(--tint); overflow: hidden; }
+.ab-portrait img { display: block; width: min(100%, 380px); height: auto; }
+.ab-teacher h2 span { margin-left: .3em; font-weight: 400; color: var(--text-secondary); }
+.ab-role { margin-top: .35rem; font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+.ab-facts { margin-top: 1.75rem; }
+.ab-facts > div, .ab-units > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: .25rem 1.5rem; padding: 1.05rem 0; border-top: 1px solid var(--line); }
+.ab dt { font-weight: 700; color: var(--text); }
+.ab dd { margin: 0; color: var(--text-secondary); line-height: 1.85; }
+.ab-group { margin-top: 3rem; margin-bottom: 1rem; font-size: 1.25rem; }
+.ab-units > div:last-child { border-bottom: 1px solid var(--line); }
+.ab-units dd { display: flex; flex-wrap: wrap; gap: .3rem 1.75rem; color: var(--text); }
+.ab-units small { margin-left: .45em; font-size: .82rem; color: var(--muted); }
+.ab .px-cta .px-actions { flex-shrink: 0; }
+@media (max-width: 768px) {
+  .ab-photo { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .ab-teacher { grid-template-columns: minmax(0, 1fr); }
+  .ab-portrait img { width: min(72%, 280px); }
+  .ab-facts > div, .ab-units > div { grid-template-columns: minmax(0, 1fr); }
+}

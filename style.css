@@ -2505,52 +2505,6 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
     display: none !important;
 }
 
-/* AI 實戰觀點：整合在官網單頁導覽中的閱讀版型 */
-.insights-page { padding: 2rem 0 4rem; }
-.insights-page > .container > .hero { max-width: 920px; margin: 0 auto 2rem; }
-.insights-eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .08em; }
-.insights-page > .container > .hero h1 { margin: .5rem 0 1rem; line-height: 1.3; }
-.insights-article-shell { max-width: 900px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
-.insights-article-shell article { color: var(--text); font-size: 1.02rem; line-height: 1.85; }
-.insights-article-shell article h2 { margin: 2.25em 0 .8em; border-left: 4px solid var(--accent); padding-left: .8rem; line-height: 1.4; }
-.insights-article-shell article h3 { margin: 1.6em 0 .55em; }
-.insights-article-shell article p, .insights-article-shell article li { color: var(--text-secondary); }
-.insights-article-shell article a { color: var(--accent); text-underline-offset: 3px; }
-.insights-article-shell article img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.insights-article-shell article figure { margin: 1.5rem 0; }
-.insights-article-shell article figcaption { color: var(--muted); text-align: center; font-size: .9rem; margin-top: .45rem; }
-.insights-article-shell article .box { padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); margin: 1.25rem 0; }
-.insights-article-shell article .tw { overflow-x: auto; }
-.insights-article-shell article table { width: 100%; min-width: 560px; border-collapse: collapse; }
-.insights-article-shell article th, .insights-article-shell article td { border: 1px solid var(--border); padding: .75rem; text-align: left; vertical-align: top; }
-.insights-article-shell article th { background: var(--surface-soft); color: var(--text); }
-.insights-article-shell article .meta { color: var(--muted); font-size: .9rem; }
-@media (max-width: 768px) { .insights-page > .container > .hero { padding: 1rem 0; } .insights-article-shell { padding: 1.1rem; } }
-
-/* AI 實戰觀點文章列表與閱讀狀態 */
-.insights-list-intro { max-width: 850px; margin: 0 auto 1.25rem; color: var(--text-secondary); }
-.insights-card-grid { display: grid; grid-template-columns: 1fr; gap: .85rem; max-width: 900px; margin: 0 auto; }
-.insights-card { display: block; width: 100%; padding: 1.3rem 1.5rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
-.insights-card:hover, .insights-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); background: var(--surface-soft); outline: none; }
-.insights-card h2 { margin: .35rem 0; font-size: 1.2rem; line-height: 1.5; }
-.insights-card p { color: var(--text-secondary); margin: .2rem 0 .65rem; }
-.insights-tag, .insights-eyebrow { color: var(--accent); font-size: .86rem; font-weight: 700; }
-.insights-read { color: var(--accent); font-weight: 700; }
-.insights-article-shell { scroll-margin-top: 100px; }
-.insights-article-shell [data-insight-article] h1 { margin: 1rem 0; font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.4; }
-.insights-article-shell [data-insight-article] h2[id] { scroll-margin-top: 105px; }
-.insights-back { display: inline-flex; align-items: center; margin: 0 0 1.25rem; padding: .65rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-soft); color: var(--text); font: inherit; cursor: pointer; }
-.insights-back:hover, .insights-back:focus-visible { border-color: var(--accent); color: var(--accent); }
-
-.insights-card { text-decoration: none; }
-.insights-card { display: grid; grid-template-columns: minmax(190px, 270px) minmax(0, 1fr); align-items: stretch; gap: 1.25rem; }
-.insights-card-thumb { display: block; overflow: hidden; border-radius: 10px; background: var(--surface-soft); }
-.insights-card-thumb img { display: block; width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
-.insights-card-copy { display: flex; flex-direction: column; align-items: flex-start; }
-.insights-card-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; width: 100%; margin-top: auto; }
-.insights-card-meta time { color: var(--muted); font-size: .86rem; }
-@media (max-width: 640px) { .insights-card { grid-template-columns: 1fr; gap: .8rem; } .insights-card-thumb img { aspect-ratio: 16 / 9; height: auto; min-height: 0; } }
-
 .subsidy-hero { max-width: none; }
 
 /* 首頁產品導覽 */
@@ -2562,3 +2516,145 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
 .home-product-name { font-size: 1.25rem; font-weight: 700; color: var(--text); }
 .home-product-more { margin-top: auto; color: var(--accent); font-weight: 600; }
 @media (max-width: 768px) { .home-products-grid { grid-template-columns: 1fr; } }
+
+
+/* AI 課程：微軟環境／Google 環境分類 */
+.course-env-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+.course-env-nav a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: .6rem 1.2rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+.course-env-nav a:hover, .course-env-nav a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.course-env-nav i { color: var(--accent); }
+.course-env-nav small { color: var(--muted); font-weight: 500; }
+.course-env { margin: 4rem 0; }
+.course-env .card-grid { margin: 1.75rem 0 0; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.course-env-heading { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.course-env-heading h2 { display: flex; align-items: center; gap: .75rem; color: var(--text); font-size: 1.8rem; line-height: 1.4; }
+.course-env-heading h2 i { color: var(--accent); }
+.course-env-heading p { color: var(--text-secondary); line-height: 1.75; margin-top: .4rem; }
+.course-nav-group > ul { list-style: none; margin: 0; padding: 0; }
+.dropdown-menu .course-nav-title { font-weight: 700; color: var(--accent); background: var(--surface-soft); }
+@media (min-width: 769px) {
+    .course-nav > .dropdown-menu { position: fixed; top: 70px; left: max(1rem, calc(50vw - 390px)); width: min(780px, calc(100vw - 2rem)); padding: .75rem; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: .75rem; }
+    .course-nav-group:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+    .course-nav-group:nth-child(3) { grid-column: 1; margin-top: .5rem; }
+    .course-nav .dropdown-menu li a { padding: .6rem .9rem; border-radius: 8px; }
+}
+
+/* ===== 2026-12-23 全站閱讀與操作優化 ===== */
+/* 導覽列變矮，內容不再被蓋住 */
+.header .nav-container { padding: .55rem 2rem; min-height: 68px; }
+.header .logo-image { height: 50px; }
+.header .logo-text { font-size: clamp(1rem, 1.5vw, 1.3rem); }
+.header { box-shadow: 0 1px 0 var(--border); }
+.main-content { margin-top: 68px; }
+html { scroll-padding-top: 84px; }
+/* 背景靜止，避免閱讀時分心 */
+.tech-bg .floating-lines { display: none; }
+.circuit-pattern, .grid-overlay { animation: none; }
+/* 標題與內文清楚易讀 */
+body { line-height: 1.7; }
+.hero h1 { filter: none; text-shadow: none; background: none; -webkit-text-fill-color: currentColor; color: var(--hero-text); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.3; text-wrap: balance; }
+.hero .slogan, .problem-title, .solution-title, .problem-item, .solution-features .feature-item { text-shadow: none; }
+.nb { display: inline-block; }
+.product-page .product-hero { box-shadow: none; }
+.hero { padding: 3rem 0; }
+#home > .hero { border: 0; border-radius: 0; margin: -2rem 0 0; padding: 3.5rem 0 3rem; }
+#home > .hero .slogan { font-size: 1.3rem; line-height: 1.7; margin-bottom: 1.5rem; }
+#home > .hero .hero-buttons { flex-wrap: wrap; margin: 0 0 2.25rem; }
+#home > .hero .hero-content { margin-bottom: 0; text-align: left; }
+#home > .hero .problem-section, #home > .hero .solution-section { margin: 0 0 1rem; }
+.problem-item, .solution-features .feature-item { border-left: 0; background: transparent; padding: .5rem 0; font-size: 1.05rem; line-height: 1.7; }
+.home-motto { text-align: center; color: var(--text-secondary); font-weight: 600; font-size: 1.15rem; margin: 0; text-wrap: balance; }
+.home-hero-insights { color: var(--accent); font-weight: 600; text-underline-offset: 5px; }
+/* 按鈕好按、焦點清楚 */
+.btn { min-height: 46px; justify-content: center; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.carousel-dots .dot { position: relative; }
+.carousel-dots .dot::after { content: ''; position: absolute; inset: -8px; }
+/* 首頁最新文章 */
+.home-insights { margin: 4rem 0; }
+.home-insights-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.home-insights-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.4; }
+.home-insights-head p { color: var(--text-secondary); }
+.home-insights-head > a { color: var(--accent); font-weight: 600; text-underline-offset: 5px; padding: .5rem 0; }
+.home-insights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.home-insight-card { display: flex; flex-direction: column; gap: .35rem; color: var(--text); text-decoration: none; line-height: 1.6; }
+.home-insight-card img { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: .5rem; }
+.home-insight-card strong { font-size: 1.12rem; }
+.home-insight-card:hover strong { color: var(--accent); }
+.home-insight-cat { color: var(--accent); font-weight: 700; font-size: .9rem; }
+.home-insight-card time { color: var(--muted); font-size: .9rem; margin-top: auto; }
+/* 頁尾 */
+.footer-text a { color: inherit; text-underline-offset: 4px; }
+/* 分類裡只有一門課時，卡片改成左圖右文 */
+@media (min-width: 769px) {
+    .course-env .card-grid > .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+    .course-env .card-grid > .card:only-child .card-image { height: 100%; object-fit: cover; }
+}
+.footer-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 1.5rem 5rem; margin: 2rem 0; text-align: left; }
+.footer-nav strong { display: block; margin-bottom: .4rem; color: var(--text); font-size: 1rem; }
+.footer-nav a { display: block; padding: .3rem 0; color: var(--text-secondary); font-size: .95rem; text-decoration: none; }
+.footer-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 768px) {
+    .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; padding: 0 .5rem; }
+    .footer-nav a { padding: .55rem 0; }
+}
+@media (min-width: 769px) {
+    .course-nav > .dropdown-menu { top: 60px; max-height: calc(100vh - 76px); overflow-y: auto; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+    .header .nav-container { padding: .55rem 1rem; }
+    .header .logo-image { height: 44px; }
+}
+@media (max-width: 900px) { .home-insights-grid { grid-template-columns: 1fr 1fr; } .home-insights-grid > :nth-child(3) { display: none; } }
+@media (max-width: 768px) {
+    .header .nav-container { padding: .45rem 1rem; min-height: 60px; }
+    .header .logo-image { height: 42px; }
+    .main-content { margin-top: 60px; }
+    .header .nav-menu { max-height: calc(100dvh - 60px); gap: .15rem; padding: .75rem 1rem 6rem; }
+    .header .nav-menu > .nav-item > a, .header .nav-dropdown-heading > a { display: flex; align-items: center; min-height: 48px; font-size: 1.05rem; }
+    .mobile-menu-toggle { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .theme-toggle { width: 44px; height: 44px; }
+    #home > .hero { padding: 2rem 0; }
+    #home > .hero .slogan { font-size: 1.1rem; }
+    #home > .hero .hero-buttons { flex-direction: row; align-items: stretch; gap: .75rem; padding: 0; }
+    #home > .hero .hero-buttons .btn { flex: 1 1 40%; font-size: 1rem; padding: .7rem 1rem; }
+    #home > .hero .hero-buttons .btn-primary { flex-basis: 100%; }
+    #home > .hero .hero-content { padding: 0; }
+    .problem-title, .solution-title, .problem-item, .solution-features .feature-item { flex-direction: row; text-align: left; gap: .75rem; align-items: flex-start; }
+    .problem-title i, .solution-title i, .problem-item i, .solution-features .feature-item i { font-size: 1.1rem; margin-top: .35rem; }
+    .carousel-slides { height: 240px; }
+    .btn { font-size: 1rem; }
+    /* LINE 按鈕縮成圓形，不擋住文字 */
+    .floating-line { width: 58px; height: 58px; padding: 0; border-radius: 50%; justify-content: center; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
+    .floating-line span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .floating-line svg { width: 36px; height: 36px; }
+}
+@media (max-width: 560px) { .home-insights-grid { grid-template-columns: 1fr; } .home-insights-grid > :nth-child(3) { display: flex; } }
+
+/* 課程詳細頁：單元表格與課程地圖 */
+.schedule-table .course-unit-title { background: var(--surface-soft); }
+.course-schedule .schedule-table .course-unit-part td:first-child { white-space: normal; }
+.course-map-intro { margin-left: 1.5rem; color: var(--text-secondary); }
+.course-map { margin: 1.25rem 0 0 1.5rem; }
+.course-map h5 { margin: 0 0 .75rem; color: var(--text); font-size: 1rem; }
+.course-map ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.course-map li { display: flex; flex-direction: column; gap: .5rem; padding-top: .75rem; border-top: 3px solid var(--accent); }
+.course-map li > strong { display: flex; align-items: center; gap: .5rem; color: var(--text); }
+.course-map li > strong span { display: inline-grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: .85rem; }
+.course-map-item { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: .95rem; line-height: 1.5; text-decoration: none; }
+a.course-map-item:hover, a.course-map-item:focus-visible { border-color: var(--accent); color: var(--accent); }
+.course-map-item.current { border: 2px solid var(--accent); font-weight: 700; }
+.course-map-item small { color: var(--accent); font-weight: 600; }
+@media (max-width: 900px) {
+    .course-map-intro, .course-map { margin-left: 0; }
+    .course-map ol { grid-auto-flow: row; }
+}
+@media (max-width: 768px) {
+    .course-schedule .schedule-table th, .course-schedule .schedule-table td { padding: .7rem .4rem; font-size: .88rem; line-height: 1.6; }
+    .course-schedule .schedule-table th:nth-child(1), .course-schedule .schedule-table tr:not(.course-unit-part) > td:nth-child(1) { width: 21%; }
+    .course-schedule .schedule-table th:nth-child(2), .course-schedule .schedule-table tr:not(.course-unit-part) > td:nth-child(2) { width: 28%; word-break: normal; }
+    .course-schedule .schedule-table th:nth-child(3) { width: 51%; }
+    .course-schedule .schedule-table { table-layout: fixed; }
+    .course-schedule .schedule-table tr:not(.course-unit-part) > td:first-child { white-space: normal; }
+    .course-schedule .schedule-table .course-unit-part td { width: auto; word-break: normal; overflow-wrap: anywhere; }
+}
