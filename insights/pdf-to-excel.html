@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF 表格轉 Excel 不用重打：三種方法與 AI 抄錯的檢查法｜智日未來科技</title>
+    <meta name="description" content="PDF 報表要重打一次？比較 Excel Power Query、AI 擷取與手動三種方法，教你依 PDF 類型選擇，用合計與抽查抓出錯誤，附提示詞。">
+    <meta name="keywords" content="PDF 轉 Excel,PDF 表格 擷取,Power Query PDF,AI 讀取 PDF,發票 轉 Excel">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/pdf-to-excel.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/pdf-to-excel.html">
+    <meta property="og:title" content="PDF 表格轉 Excel 不用重打：三種方法與 AI 抄錯的檢查法">
+    <meta property="og:description" content="PDF 報表要重打一次？比較 Excel Power Query、AI 擷取與手動三種方法，教你依 PDF 類型選擇，用合計與抽查抓出錯誤，附提示詞。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/pdf-to-excel.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PDF 轉 Excel示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-21T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="數據與報表">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/pdf-to-excel.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/pdf-to-excel.html","headline":"PDF 表格轉 Excel 不用重打：三種方法與 AI 抄錯的檢查法","description":"PDF 報表要重打一次？比較 Excel Power Query、AI 擷取與手動三種方法，教你依 PDF 類型選擇，用合計與抽查抓出錯誤，附提示詞。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/pdf-to-excel.jpg"],"datePublished":"2026-12-21T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"數據與報表","keywords":"PDF 轉 Excel, PDF 表格 擷取, Power Query PDF, AI 讀取 PDF, 發票 轉 Excel","wordCount":1207,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Microsoft 支援：Import data from data sources (Power Query)","url":"https://support.microsoft.com/zh-CN/Excel/import-data-from-data-sources-power-query"},{"@type":"CreativeWork","name":"OpenAI：Why language models hallucinate","url":"https://openai.com/index/why-language-models-hallucinate/"},{"@type":"CreativeWork","name":"Hadley Wickham：Tidy Data（Journal of Statistical Software）","url":"https://www.jstatsoft.org/article/view/v059i10"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"PDF 表格轉 Excel 不用重打：三種方法與 AI 抄錯的檢查法","item":"https://wisdomdaytech.github.io/com.tw/insights/pdf-to-excel.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"轉出來全部擠在同一欄？","acceptedAnswer":{"@type":"Answer","text":"在 Power Query 用「分割資料行」，依空格或固定寬度拆開。若每列位置都不同，改用 AI 擷取會比較快。"}},{"@type":"Question","name":"照片拍的收據可以嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，但先拍平、拍清楚、避免反光。一張照片放一張收據，正確率會比一次拍十張高。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#data">數據與報表</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="data" href="index.html#data">數據與報表</a>
+                <h1>PDF 表格轉 Excel 不用重打：三種方法與 AI 抄錯的檢查法</h1>
+                <div class="ax-meta"><time datetime="2026-12-21">2026 年 12 月 21 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/pdf-to-excel.jpg" srcset="img/pdf-to-excel-640.webp 640w, img/pdf-to-excel.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="PDF 轉 Excel示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">先判斷 PDF 是哪一種</a></li><li><a href="#s2">方法一：Excel Power Query</a></li><li><a href="#s3">方法二：請 AI 擷取</a></li><li><a href="#s4">三關檢查</a></li><li><a href="#s5">一次有 50 份怎麼辦</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>先用滑鼠選選看 PDF 裡的文字。選得起來，用 Excel 內建的 Power Query，免費又準確；選不起來是掃描圖片，才用 AI 讀取。不管哪一種，都要用合計核對。</p></div>
+<h2 id="s1">先判斷 PDF 是哪一種</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">測試</th>
+<th scope="col">類型</th>
+<th scope="col">建議方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可以選取文字，表格整齊</td>
+<td>電腦產生</td>
+<td>Power Query</td>
+</tr>
+<tr>
+<td>可以選取文字，但排版複雜</td>
+<td>電腦產生</td>
+<td>AI 擷取＋核對</td>
+</tr>
+<tr>
+<td>選不到文字，像照片</td>
+<td>掃描檔</td>
+<td>AI 或 OCR，仔細核對</td>
+</tr>
+<tr>
+<td>手寫</td>
+<td>影像</td>
+<td>AI 初稿，逐筆人工確認</td>
+</tr>
+</tbody></table></div>
+<p>30 秒的測試，可以省下很多冤枉路。也別忘了問對方：「可以給我 Excel 原始檔嗎？」這是最準的方法。</p>
+<h2 id="s2">方法一：Excel Power Query</h2>
+<ol class="ax-steps"><li><div><strong>開啟 Excel</strong><span>資料＞取得資料＞從檔案＞從 PDF</span></div></li><li><div><strong>選擇表格</strong><span>左邊會列出找到的表格與頁面，點選預覽</span></div></li><li><div><strong>轉換資料</strong><span>刪除多餘的標題列，設定數字與日期格式</span></div></li><li><div><strong>關閉並載入</strong><span>完成</span></div></li></ol>
+<p>最大優點是可以重複。下個月換成新檔案，按「重新整理」就好。它也能直接合併整個資料夾的檔案；從 PDF 匯入需要較新的 .NET 元件，功能依 Excel 版本不同<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s3">方法二：請 AI 擷取</h2>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>請把附件 PDF 的「明細表」轉成表格。
+欄位：日期｜品名｜數量｜單價｜金額
+規則：
+- 逐列照抄，不要計算、不要修正原文的錯誤
+- 看不清楚的寫「?」，不可以猜
+- 跨頁的同一筆合併，不要重複列出每頁的標題
+- 最後另外列出：總筆數、文件上印的合計金額、每頁各有幾筆
+輸出成 CSV。</code></pre></div>
+<p>「不要計算」很重要。AI 看到數量乘單價和金額不符時，可能自作主張改掉，而那個不符也許正是你該發現的問題。模型也可能在看不清楚時給出合理的猜測<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>，所以要給它寫「?」的空間。</p>
+<h2 id="s4">三關檢查</h2>
+<ol class="ax-steps"><li><div><strong>筆數</strong><span>Excel 裡的列數和 PDF 每頁筆數加總相同嗎？</span></div></li><li><div><strong>合計</strong><span>SUM(金額) 等於 PDF 上印的合計嗎？</span></div></li><li><div><strong>逐列</strong><span>數量 × 單價 = 金額嗎？找出不符的列</span></div></li></ol>
+<p>假設金額在 E 欄、數量在 C 欄、單價在 D 欄：</p>
+<div class="ax-code ax-code"><div class="ax-code-bar"><span>Excel</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>=IF(ABS(C2*D2-E2)&lt;0.5,&quot;&quot;,&quot;檢查&quot;)</code></pre></div>
+<p>再抽 10 筆對原文，特別看這些容易認錯的：</p>
+<ul class="ax-check"><li>1 和 7、3 和 8、0 和 6</li><li>千分位逗號和小數點：1,200 或 1.200</li><li>括號代表負數：(500) 是 -500</li><li>民國年和西元年：115/12/21 是 2026 年</li></ul>
+<p>合計相同也可能剛好兩個錯誤互相抵銷，所以三關都要做。</p>
+<h2 id="s5">一次有 50 份怎麼辦</h2>
+<p>格式相同的，把 PDF 放進同一個資料夾，用 Power Query 從資料夾合併。格式各不相同的，先每種挑兩份測試 AI 的準確率，達到可接受的程度才批次處理，並保留「來源檔名」欄位，日後才找得到原文。</p>
+<p>整理後記得維持一列一筆、一欄一種資料<sup class="cite"><a href="#ref-3" aria-label="參考資料 3">3</a></sup>，後面做樞紐分析才會順利。</p>
+<aside class="ax-note ax-warn"><strong>注意</strong><p>銀行對帳單、薪資單、病歷含有敏感資料。不要上傳到來路不明的「免費 PDF 轉檔」網站，請用電腦內建功能或公司核准的工具。</p>
+</aside>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>轉出來全部擠在同一欄？</summary><p>在 Power Query 用「分割資料行」，依空格或固定寬度拆開。若每列位置都不同，改用 AI 擷取會比較快。</p>
+</details><details><summary>照片拍的收據可以嗎？</summary><p>可以，但先拍平、拍清楚、避免反光。一張照片放一張收據，正確率會比一次拍十張高。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-ai-analytics"><span class="ax-course-k">想有人帶著做</span><strong>AI 數據分析與決策輔佐班</strong><span>12 小時。從整理資料到做出能用的報表。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://support.microsoft.com/zh-CN/Excel/import-data-from-data-sources-power-query" target="_blank" rel="noopener">Microsoft 支援：Import data from data sources (Power Query)</a></li><li id="ref-2"><a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">OpenAI：Why language models hallucinate</a></li><li id="ref-3"><a href="https://www.jstatsoft.org/article/view/v059i10" target="_blank" rel="noopener">Hadley Wickham：Tidy Data（Journal of Statistical Software）</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fpdf-to-excel.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fpdf-to-excel.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/pdf-to-excel.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="personal-data-ai-basics.html" rel="next"><span>← 較新的文章</span>客戶資料可以丟給 AI 嗎？個資去識別的三步驟與真實盲點</a><a href="claude-code-codex-non-engineer.html" rel="prev"><span>較舊的文章 →</span>不是工程師，也該用 Claude Code 嗎？五件文書工作先試試</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="data" data-s="發了貼文業績就上升？四個相關不等於因果的陷阱相關不是因果發文那週業績變好，是貼文有效嗎？用生活例子說明巧合、第三因素、因果倒置與極端值，教你設計簡單的小測試，附 ai 檢查提示詞。相關不等於因果 數據分析 錯誤 行銷成效分析 辛普森悖論 ab 測試 小店數據與報表"><a href="correlation-trap.html"><div class="ax-thumb"><img src="img/correlation-trap.jpg" srcset="img/correlation-trap-640.webp 640w, img/correlation-trap.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="相關不是因果示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="data">數據與報表</span><h3>發了貼文業績就上升？四個相關不等於因果的陷阱</h3><p>發文那週業績變好，是貼文有效嗎？用生活例子說明巧合、第三因素、因果倒置與極端值，教你設計簡單的小測試，附 AI 檢查提示詞。</p><div class="ax-meta"><time datetime="2026-12-12">2026 年 12 月 12 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="data" data-s="儀表板只放 5 個數字：老闆每天真的會看的版本怎麼做五個數字的儀表板圖表放越多，越沒人看。教你選出 5 個能引發行動的指標、訂出紅黃綠門檻、用 ai 協助設計，並附小店範例與檢查表。儀表板設計 dashboard 指標 kpi 儀表板 營運報表 ai 數據分析數據與報表"><a href="dashboard-five-numbers.html"><div class="ax-thumb"><img src="img/dashboard-five-numbers.jpg" srcset="img/dashboard-five-numbers-640.webp 640w, img/dashboard-five-numbers.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="五個數字的儀表板示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="data">數據與報表</span><h3>儀表板只放 5 個數字：老闆每天真的會看的版本怎麼做</h3><p>圖表放越多，越沒人看。教你選出 5 個能引發行動的指標、訂出紅黃綠門檻、用 AI 協助設計，並附小店範例與檢查表。</p><div class="ax-meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="basics" data-s="ai 為什麼會一本正經地亂講？三分鐘查證法ai 幻覺與查證ai 幻覺的原因是考試制度獎勵猜答案。用 openai 的研究數據說明為什麼會發生，並提供三分鐘查證流程、高風險內容清單與提示詞。ai 幻覺 chatgpt 亂講 ai 查證 ai 錯誤答案 生成式 ai 正確性生成式 ai 入門"><a href="ai-hallucination-fact-check.html"><div class="ax-thumb"><img src="img/ai-hallucination-fact-check.jpg" srcset="img/ai-hallucination-fact-check-640.webp 640w, img/ai-hallucination-fact-check.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="AI 幻覺與查證示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="basics">生成式 AI 入門</span><h3>AI 為什麼會一本正經地亂講？三分鐘查證法</h3><p>AI 幻覺的原因是考試制度獎勵猜答案。用 OpenAI 的研究數據說明為什麼會發生，並提供三分鐘查證流程、高風險內容清單與提示詞。</p><div class="ax-meta"><time datetime="2026-11-04">2026 年 11 月 4 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

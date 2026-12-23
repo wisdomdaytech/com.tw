@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟｜智日未來科技</title>
+    <meta name="description" content="AI 寫的程式常把 API 金鑰寫死在檔案裡。說明為什麼刪掉也沒用、五分鐘急救流程、正確存放方式，以及請 AI 檢查的提示詞。">
+    <meta name="keywords" content="API key 外洩,API 金鑰,GitHub 金鑰外洩,.env 教學,Vibe Coding 資安">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/api-key-leak-prevention.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/api-key-leak-prevention.html">
+    <meta property="og:title" content="API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟">
+    <meta property="og:description" content="AI 寫的程式常把 API 金鑰寫死在檔案裡。說明為什麼刪掉也沒用、五分鐘急救流程、正確存放方式，以及請 AI 檢查的提示詞。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/api-key-leak-prevention.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="API 金鑰外洩示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-11-18T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="Vibe Coding">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/api-key-leak-prevention.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/api-key-leak-prevention.html","headline":"API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟","description":"AI 寫的程式常把 API 金鑰寫死在檔案裡。說明為什麼刪掉也沒用、五分鐘急救流程、正確存放方式，以及請 AI 檢查的提示詞。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/api-key-leak-prevention.jpg"],"datePublished":"2026-11-18T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"Vibe Coding","keywords":"API key 外洩, API 金鑰, GitHub 金鑰外洩, .env 教學, Vibe Coding 資安","wordCount":1072,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Snyk：The state of secrets（引述 GitGuardian 2026 報告）","url":"https://snyk.io/articles/state-of-secrets/"},{"@type":"CreativeWork","name":"GitHub Docs：Removing sensitive data from a repository","url":"https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"},{"@type":"CreativeWork","name":"Supabase Docs：Row Level Security","url":"https://supabase.com/docs/guides/database/postgres/row-level-security.md"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟","item":"https://wisdomdaytech.github.io/com.tw/insights/api-key-leak-prevention.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"專案是私人的，就沒關係嗎？","acceptedAnswer":{"@type":"Answer","text":"風險低一點，但專案可能日後公開、分享給別人或被複製。一開始就放對地方比較省事。"}},{"@type":"Question","name":"已經刪掉重傳，還需要作廢嗎？","acceptedAnswer":{"@type":"Answer","text":"需要。公開過就當作已經被看到。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#code">Vibe Coding</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="code" href="index.html#code">Vibe Coding</a>
+                <h1>API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟</h1>
+                <div class="ax-meta"><time datetime="2026-11-18">2026 年 11 月 18 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/api-key-leak-prevention.jpg" srcset="img/api-key-leak-prevention-640.webp 640w, img/api-key-leak-prevention.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="API 金鑰外洩示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">金鑰是什麼，為什麼要緊張</a></li><li><a href="#s2">外洩急救：五分鐘版</a></li><li><a href="#s3">為什麼 AI 會寫死金鑰</a></li><li><a href="#s4">有一種例外</a></li><li><a href="#s5">上傳前請 AI 檢查</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>金鑰外洩時，第一件事是到服務後台把它作廢，不是刪程式碼。刪掉檔案，歷史紀錄還在，機器人也早就抓走了。先作廢，再換新，最後才整理程式。</p></div>
+<h2 id="s1">金鑰是什麼，為什麼要緊張</h2>
+<p>API 金鑰就像公司的簽帳卡。程式拿著它去使用 AI、寄信或存取資料庫，費用和責任都算在你頭上。別人拿到，就能刷你的卡。</p>
+<p>GitGuardian 的 2026 年報告統計，2025 年公開的 GitHub 專案新增了 2,865 萬組外洩的機密，比前一年多 34%。有 AI 協助的程式提交，外洩率大約是平均的兩倍。2022 年外洩的金鑰，還有 64% 到現在仍然有效<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<p>最後一個數字最驚人：很多人知道外洩了，卻沒有去作廢。</p>
+<h2 id="s2">外洩急救：五分鐘版</h2>
+<ol class="ax-steps"><li><div><strong>作廢</strong><span>到發出金鑰的服務後台，按 Revoke 或刪除</span></div></li><li><div><strong>換新</strong><span>產生新金鑰，放到正確的地方（見下方）</span></div></li><li><div><strong>查用量</strong><span>看帳單和紀錄，有沒有不是你用的時段或地區</span></div></li><li><div><strong>通知</strong><span>如果金鑰能讀到客戶資料，告訴公司負責人</span></div></li><li><div><strong>清理</strong><span>最後才移除程式裡的舊金鑰</span></div></li></ol>
+<p>GitHub 官方文件也是同樣順序：先撤銷。金鑰失效後，通常不必冒險改寫歷史紀錄，因為舊版本可能還留在別人的複本裡<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。</p>
+<h2 id="s3">為什麼 AI 會寫死金鑰</h2>
+<p>你說「幫我接上 AI 功能」，並把金鑰貼進對話，它就順手寫進程式。能跑，你很開心，然後整包上傳。</p>
+<div class="ax-table ax-compare"><table><thead><tr><th scope="col">危險</th><th scope="col">正確</th></tr></thead><tbody><tr><td>金鑰寫在網頁的 JavaScript 裡</td><td>放在伺服器或雲端函式，網頁只呼叫自己的伺服器</td></tr><tr><td>金鑰貼在 AI 對話中</td><td>告訴 AI「金鑰在環境變數 AI_KEY」，不給內容</td></tr><tr><td>.env 檔一起上傳</td><td>.env 寫進 .gitignore，只上傳 .env.example</td></tr><tr><td>一把金鑰用在所有專案</td><td>每個專案一把，並設定用量上限</td></tr></tbody></table></div>
+<p>重點是：<strong>網頁上的東西，任何人按 F12 都看得到。</strong> 把金鑰拆成兩段或編碼都沒有用。</p>
+<h2 id="s4">有一種例外</h2>
+<p>有些服務的金鑰本來就設計成可以公開，例如 Supabase 的 publishable key。但前提是資料表已經開啟資料列安全規則；另一把 secret key 會繞過規則，只能放在伺服器<sup class="cite"><a href="#ref-3" aria-label="參考資料 3">3</a></sup>。看不懂是哪一種時，先當成不能公開。</p>
+<h2 id="s5">上傳前請 AI 檢查</h2>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>請檢查這個專案有沒有機密外洩風險，先不要修改。
+找出：API 金鑰、密碼、token、資料庫連線字串、私人網址
+包含：程式碼、設定檔、註解、測試資料、README、Git 歷史紀錄
+每一項請列出檔案、行號、風險，以及「這個值會不會被送到瀏覽器」
+不要在回覆中顯示完整的金鑰，只顯示前 4 碼</code></pre></div>
+<aside class="ax-note ax-tip"><strong>小提醒</strong><p>今天就去把常用 AI 服務設定每月用量上限。這是發生意外時，最便宜的保險。</p>
+</aside>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>專案是私人的，就沒關係嗎？</summary><p>風險低一點，但專案可能日後公開、分享給別人或被複製。一開始就放對地方比較省事。</p>
+</details><details><summary>已經刪掉重傳，還需要作廢嗎？</summary><p>需要。公開過就當作已經被看到。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-vibe-coding"><span class="ax-course-k">想有人帶著做</span><strong>Vibe Coding AI 軟體開發班</strong><span>12 小時。用 AI 做出工具，並學會測試與保護資料。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://snyk.io/articles/state-of-secrets/" target="_blank" rel="noopener">Snyk：The state of secrets（引述 GitGuardian 2026 報告）</a></li><li id="ref-2"><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">GitHub Docs：Removing sensitive data from a repository</a></li><li id="ref-3"><a href="https://supabase.com/docs/guides/database/postgres/row-level-security.md" target="_blank" rel="noopener">Supabase Docs：Row Level Security</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fapi-key-leak-prevention.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fapi-key-leak-prevention.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/api-key-leak-prevention.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="n8n-make-zapier-comparison.html" rel="next"><span>← 較新的文章</span>n8n、Make、Zapier 怎麼選？先看它們怎麼「計數」</a><a href="claude-cowork-beginner-guide.html" rel="prev"><span>較舊的文章 →</span>Claude Cowork 入門：把一整個資料夾的雜事交出去</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="code" data-s="vibe coding 一直改不好？先寫一頁需求，再讓 ai 動手一頁需求文件ai 寫程式愈改愈亂，多半是需求沒講清楚。教你讓 ai 反過來訪問你，產出一頁規格，附訂便當小工具的完整範例與驗收條件寫法。vibe coding 需求 prd 範本 ai 寫程式 技巧 規格文件 claude code 教學vibe coding"><a href="prd-for-vibe-coding.html"><div class="ax-thumb"><img src="img/prd-for-vibe-coding.jpg" srcset="img/prd-for-vibe-coding-640.webp 640w, img/prd-for-vibe-coding.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="一頁需求文件示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="code">Vibe Coding</span><h3>Vibe Coding 一直改不好？先寫一頁需求，再讓 AI 動手</h3><p>AI 寫程式愈改愈亂，多半是需求沒講清楚。教你讓 AI 反過來訪問你，產出一頁規格，附訂便當小工具的完整範例與驗收條件寫法。</p><div class="ax-meta"><time datetime="2026-11-07">2026 年 11 月 7 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="code" data-s="你的 app 資料可能全世界都看得到：supabase rls 白話教學supabase rls用 ai 做 app 常忘記開 supabase 的 rls，導致資料外流。用置物櫃比喻說明原理，附 sql 範例、兩個帳號測試法與上線檢查表。supabase rls row level security 教學 vibe coding 資安 supabase 教學 lovable 漏洞vibe coding"><a href="supabase-rls-for-beginners.html"><div class="ax-thumb"><img src="img/supabase-rls-for-beginners.jpg" srcset="img/supabase-rls-for-beginners-640.webp 640w, img/supabase-rls-for-beginners.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="Supabase RLS示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="code">Vibe Coding</span><h3>你的 App 資料可能全世界都看得到：Supabase RLS 白話教學</h3><p>用 AI 做 App 常忘記開 Supabase 的 RLS，導致資料外流。用置物櫃比喻說明原理，附 SQL 範例、兩個帳號測試法與上線檢查表。</p><div class="ax-meta"><time datetime="2026-11-30">2026 年 11 月 30 日</time><span>4 分鐘</span></div></div></a></article><article class="ax-card" data-c="agent" data-s="mcp 是什麼？為什麼大家說它是 ai 的 usb-cmcp 是什麼mcp（model context protocol）讓 ai 用同一種方式連接行事曆、檔案與系統。用白話說明運作方式、適合的情境，以及安裝前的安全檢查。mcp 是什麼 model context protocol mcp 教學 ai 連接工具 mcp 安全ai agent"><a href="mcp-explained.html"><div class="ax-thumb"><img src="img/mcp-explained.jpg" srcset="img/mcp-explained-640.webp 640w, img/mcp-explained.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="MCP 是什麼示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="agent">AI Agent</span><h3>MCP 是什麼？為什麼大家說它是 AI 的 USB-C</h3><p>MCP（Model Context Protocol）讓 AI 用同一種方式連接行事曆、檔案與系統。用白話說明運作方式、適合的情境，以及安裝前的安全檢查。</p><div class="ax-meta"><time datetime="2026-10-31">2026 年 10 月 31 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

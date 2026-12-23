@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一支長影片剪成 10 支短片：AI 負責找片段，你負責選重點｜智日未來科技</title>
+    <meta name="description" content="直播、演講、課程錄影怎麼拆成短影片？教你用逐字稿讓 AI 找片段、判斷哪些能獨立觀看，附評分標準、提示詞與一週發布表。">
+    <meta name="keywords" content="長影片剪短片,AI 剪輯,Podcast 剪短影音,短影音 內容再利用,AI 字幕">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/long-video-to-shorts.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/long-video-to-shorts.html">
+    <meta property="og:title" content="一支長影片剪成 10 支短片：AI 負責找片段，你負責選重點">
+    <meta property="og:description" content="直播、演講、課程錄影怎麼拆成短影片？教你用逐字稿讓 AI 找片段、判斷哪些能獨立觀看，附評分標準、提示詞與一週發布表。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/long-video-to-shorts.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="長片拆短片示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-11-21T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="影音與自媒體">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/long-video-to-shorts.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/long-video-to-shorts.html","headline":"一支長影片剪成 10 支短片：AI 負責找片段，你負責選重點","description":"直播、演講、課程錄影怎麼拆成短影片？教你用逐字稿讓 AI 找片段、判斷哪些能獨立觀看，附評分標準、提示詞與一週發布表。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/long-video-to-shorts.jpg"],"datePublished":"2026-11-21T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"影音與自媒體","keywords":"長影片剪短片, AI 剪輯, Podcast 剪短影音, 短影音 內容再利用, AI 字幕","wordCount":986,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"YouTube 說明：瞭解 3 分鐘的 YouTube Shorts","url":"https://support.google.com/youtube/answer/15424877?hl=zh-Hant"},{"@type":"CreativeWork","name":"YouTube 說明：Disclosing use of GenAI content","url":"https://support.google.com/youtube/answer/14328491"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"一支長影片剪成 10 支短片：AI 負責找片段，你負責選重點","item":"https://wisdomdaytech.github.io/com.tw/insights/long-video-to-shorts.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"來賓同意讓我剪短片嗎？","acceptedAnswer":{"@type":"Answer","text":"錄影前就先講好「可能剪成短片發布在哪些平台」，並讓來賓先看過敏感段落。斷章取義會毀掉信任。"}},{"@type":"Question","name":"橫式影片怎麼變直式？","acceptedAnswer":{"@type":"Answer","text":"人物置中的畫面可以直接裁切。有簡報時，上半放簡報、下半放人，比硬裁更清楚。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#media">影音與自媒體</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="media" href="index.html#media">影音與自媒體</a>
+                <h1>一支長影片剪成 10 支短片：AI 負責找片段，你負責選重點</h1>
+                <div class="ax-meta"><time datetime="2026-11-21">2026 年 11 月 21 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/long-video-to-shorts.jpg" srcset="img/long-video-to-shorts-640.webp 640w, img/long-video-to-shorts.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="長片拆短片示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">為什麼自動剪出來的不好看</a></li><li><a href="#s2">五步驟</a></li><li><a href="#s3">找片段的提示詞</a></li><li><a href="#s4">用四題評分</a></li><li><a href="#s5">剪的時候注意</a></li><li><a href="#s6">一週發布表</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>不要把長片交給工具「自動剪十支」就發出去。先用逐字稿找出「單獨看也成立」的段落，再剪。一小時的內容通常只有 5 到 10 段符合，選對比剪得多重要。</p></div>
+<h2 id="s1">為什麼自動剪出來的不好看</h2>
+<p>自動剪輯工具會找笑聲、音量變化和關鍵字，所以常剪出「開頭很熱鬧，但不知道在講什麼」的片段。觀眾沒看過前面 20 分鐘，聽不懂「剛剛那個例子」。</p>
+<p>判斷標準只有一個：<strong>完全沒看過原片的人，看得懂嗎？</strong></p>
+<h2 id="s2">五步驟</h2>
+<ol class="ax-steps"><li><div><strong>產生逐字稿</strong><span>要有時間碼，人名和專有名詞先修正</span></div></li><li><div><strong>請 AI 找候選片段</strong><span>給它標準，要 15 段</span></div></li><li><div><strong>自己評分</strong><span>選出 5 到 10 段</span></div></li><li><div><strong>剪輯</strong><span>把最有力的那句移到第一秒</span></div></li><li><div><strong>補上脈絡</strong><span>用畫面上方一行字說明「這是什麼」</span></div></li></ol>
+<h2 id="s3">找片段的提示詞</h2>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>以下是一場講座的逐字稿，附時間碼。請找出 15 個可以獨立成短影片的片段。
+條件：
+- 長度 30–60 秒，有完整的開頭和結尾
+- 沒看過前面內容的人也聽得懂，不能有「剛剛說的」「前面那個」
+- 至少符合一項：反常識的觀點、具體步驟、有數字的故事、常見錯誤
+輸出表格：開始時間｜結束時間｜第一句原話｜觀眾會得到什麼｜需要補充的背景
+第一句要引用原文，不要改寫。找不到 15 個就少給，不要湊數。</code></pre></div>
+<p>最後一句很重要。你要求 15 個，它就會硬湊 15 個。</p>
+<h2 id="s4">用四題評分</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">問題</th>
+<th scope="col">2 分</th>
+<th scope="col">0 分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一句能讓人停下來嗎？</td>
+<td>說中具體困擾</td>
+<td>「然後呢，再來我們看」</td>
+</tr>
+<tr>
+<td>單獨看得懂嗎？</td>
+<td>不用補充</td>
+<td>要解釋一堆背景</td>
+</tr>
+<tr>
+<td>看完能做什麼嗎？</td>
+<td>馬上能試</td>
+<td>覺得有道理，但不知道怎麼用</td>
+</tr>
+<tr>
+<td>有畫面嗎？</td>
+<td>有動作、道具、螢幕</td>
+<td>只有一個人坐著講</td>
+</tr>
+</tbody></table></div>
+<p>6 分以上就剪，4 到 5 分改當圖文貼文。</p>
+<h2 id="s5">剪的時候注意</h2>
+<ul class="ax-check"><li>刪掉停頓和贅字，但保留思考的呼吸，全部切掉會很累</li><li>字幕每行 14 字內，避開畫面下方的按鈕區</li><li>同一段換兩種開頭測試，內容相同也可以</li><li>背景音樂先確認授權；超過 1 分鐘的 Shorts 有版權音樂爭議會被封鎖<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup></li></ul>
+<p>剪接、上字幕、調色這類後製，YouTube 不要求揭露使用 AI<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。如果用 AI 改了說話內容或嘴型，就不一樣了。</p>
+<h2 id="s6">一週發布表</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">日</th>
+<th scope="col">內容</th>
+<th scope="col">目的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一</td>
+<td>最多人有感的錯誤</td>
+<td>觸及新觀眾</td>
+</tr>
+<tr>
+<td>三</td>
+<td>一個步驟教學</td>
+<td>讓人收藏</td>
+</tr>
+<tr>
+<td>五</td>
+<td>反常識觀點</td>
+<td>引發留言</td>
+</tr>
+<tr>
+<td>日</td>
+<td>完整版連結與摘要</td>
+<td>導回長片</td>
+</tr>
+</tbody></table></div>
+<p>一場講座可以發兩到三週。每支都在留言區放上完整版連結，短片的觀眾才有地方去。</p>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>來賓同意讓我剪短片嗎？</summary><p>錄影前就先講好「可能剪成短片發布在哪些平台」，並讓來賓先看過敏感段落。斷章取義會毀掉信任。</p>
+</details><details><summary>橫式影片怎麼變直式？</summary><p>人物置中的畫面可以直接裁切。有簡報時，上半放簡報、下半放人，比硬裁更清楚。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-digital-media"><span class="ax-course-k">想有人帶著做</span><strong>自媒體 AI 數位創作經營班</strong><span>12 小時。從企劃、圖片到短影音，完成自己的作品。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://support.google.com/youtube/answer/15424877?hl=zh-Hant" target="_blank" rel="noopener">YouTube 說明：瞭解 3 分鐘的 YouTube Shorts</a></li><li id="ref-2"><a href="https://support.google.com/youtube/answer/14328491" target="_blank" rel="noopener">YouTube 說明：Disclosing use of GenAI content</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Flong-video-to-shorts.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Flong-video-to-shorts.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/long-video-to-shorts.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="deepfake-voice-scam-prevention.html" rel="next"><span>← 較新的文章</span>AI 換臉、假語音詐騙怎麼防？別練耳朵，練「掛掉再打回去」</a><a href="copilot-in-excel-edit-mode.html" rel="prev"><span>較舊的文章 →</span>Copilot in Excel 怎麼用？三種模式與不會改壞檔案的流程</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="media" data-s="ai 複製聲音可以怎麼用？授權、標示與保護自己的做法ai 複製聲音ai 配音只要短短錄音就能複製聲音。說明自己的聲音、員工與名人聲音各能怎麼用，附授權同意書要點、標示規則與防詐騙提醒。ai 配音 聲音複製 voice cloning ai 語音 授權 elevenlabs 教學影音與自媒體"><a href="ai-voice-clone-consent.html"><div class="ax-thumb"><img src="img/ai-voice-clone-consent.jpg" srcset="img/ai-voice-clone-consent-640.webp 640w, img/ai-voice-clone-consent.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="AI 複製聲音示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="media">影音與自媒體</span><h3>AI 複製聲音可以怎麼用？授權、標示與保護自己的做法</h3><p>AI 配音只要短短錄音就能複製聲音。說明自己的聲音、員工與名人聲音各能怎麼用，附授權同意書要點、標示規則與防詐騙提醒。</p><div class="ax-meta"><time datetime="2026-11-15">2026 年 11 月 15 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="media" data-s="ai 生成的圖有著作權嗎？可以商用嗎？看智慧財產局怎麼說ai 圖片著作權ai 生成圖片在台灣有沒有著作權？整理智慧財產局兩則函釋重點，說明人類創意投入、拿別人的圖改圖的風險，以及商用前檢查表。ai 生成圖 著作權 ai 圖片 商用 智慧財產局 ai ai 繪圖 版權 生成式 ai 著作權影音與自媒體"><a href="ai-image-copyright-taiwan.html"><div class="ax-thumb"><img src="img/ai-image-copyright-taiwan.jpg" srcset="img/ai-image-copyright-taiwan-640.webp 640w, img/ai-image-copyright-taiwan.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="AI 圖片著作權示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="media">影音與自媒體</span><h3>AI 生成的圖有著作權嗎？可以商用嗎？看智慧財產局怎麼說</h3><p>AI 生成圖片在台灣有沒有著作權？整理智慧財產局兩則函釋重點，說明人類創意投入、拿別人的圖改圖的風險，以及商用前檢查表。</p><div class="ax-meta"><time datetime="2026-11-28">2026 年 11 月 28 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="basics" data-s="chatgpt、claude、gemini 怎麼選？用你手上的工作測一次就知道三大 ai 怎麼選chatgpt、claude、gemini 哪個好用？與其看排行榜，不如拿自己的三件工作各測一次。附 30 分鐘測試表、評分標準與選擇原則。chatgpt claude gemini 比較 ai 工具推薦 生成式 ai 怎麼選 ai 工具比較 2026生成式 ai 入門"><a href="choose-chatgpt-claude-gemini.html"><div class="ax-thumb"><img src="img/choose-chatgpt-claude-gemini.jpg" srcset="img/choose-chatgpt-claude-gemini-640.webp 640w, img/choose-chatgpt-claude-gemini.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="三大 AI 怎麼選示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="basics">生成式 AI 入門</span><h3>ChatGPT、Claude、Gemini 怎麼選？用你手上的工作測一次就知道</h3><p>ChatGPT、Claude、Gemini 哪個好用？與其看排行榜，不如拿自己的三件工作各測一次。附 30 分鐘測試表、評分標準與選擇原則。</p><div class="ax-meta"><time datetime="2026-10-21">2026 年 10 月 21 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n、Make、Zapier 怎麼選？先看它們怎麼「計數」｜智日未來科技</title>
+    <meta name="description" content="三大自動化平台計費單位不同：Zapier 算任務、Make 算點數、n8n 算執行次數。用同一個流程試算用量，並依情境給出選擇建議。">
+    <meta name="keywords" content="n8n Make Zapier 比較,n8n 教學,Make.com 費用,自動化工具 推薦,n8n 自架">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/n8n-make-zapier-comparison.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/n8n-make-zapier-comparison.html">
+    <meta property="og:title" content="n8n、Make、Zapier 怎麼選？先看它們怎麼「計數」">
+    <meta property="og:description" content="三大自動化平台計費單位不同：Zapier 算任務、Make 算點數、n8n 算執行次數。用同一個流程試算用量，並依情境給出選擇建議。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/n8n-make-zapier-comparison.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="n8n／Make／Zapier示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-11-19T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="流程自動化">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/n8n-make-zapier-comparison.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/n8n-make-zapier-comparison.html","headline":"n8n、Make、Zapier 怎麼選？先看它們怎麼「計數」","description":"三大自動化平台計費單位不同：Zapier 算任務、Make 算點數、n8n 算執行次數。用同一個流程試算用量，並依情境給出選擇建議。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/n8n-make-zapier-comparison.jpg"],"datePublished":"2026-11-19T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"流程自動化","keywords":"n8n Make Zapier 比較, n8n 教學, Make.com 費用, 自動化工具 推薦, n8n 自架","wordCount":1077,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"René Zander：Automation platform pricing explained（2026/9 查價）","url":"https://renezander.com/guides/automation-platform-pricing-explained/"},{"@type":"CreativeWork","name":"Google Workspace 學習中心：Workspace Studio 訓練與說明資源","url":"https://support.google.com/a/users/answer/16275487?hl=zh_hant-tw"},{"@type":"CreativeWork","name":"Zapier：Webhook vs. API","url":"https://zapier.com/blog/webhook-vs-api/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"n8n、Make、Zapier 怎麼選？先看它們怎麼「計數」","item":"https://wisdomdaytech.github.io/com.tw/insights/n8n-make-zapier-comparison.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"之後可以搬家嗎？","acceptedAnswer":{"@type":"Answer","text":"沒有一鍵轉移，流程要重做。所以先畫一張流程圖存起來，比存平台裡的設定更重要。"}},{"@type":"Question","name":"三家都支援 LINE 嗎？","acceptedAnswer":{"@type":"Answer","text":"可以透過 LINE 的 Messaging API 串接，需要官方帳號，並留意推播訊息的則數費用。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#auto">流程自動化</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="auto" href="index.html#auto">流程自動化</a>
+                <h1>n8n、Make、Zapier 怎麼選？先看它們怎麼「計數」</h1>
+                <div class="ax-meta"><time datetime="2026-11-19">2026 年 11 月 19 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/n8n-make-zapier-comparison.jpg" srcset="img/n8n-make-zapier-comparison-640.webp 640w, img/n8n-make-zapier-comparison.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="n8n／Make／Zapier示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">計費單位差很多</a></li><li><a href="#s2">用同一個流程算一次</a></li><li><a href="#s3">依情況選</a></li><li><a href="#s4">自架免費，真的比較便宜嗎？</a></li><li><a href="#s5">省用量的三個方法</a></li><li><a href="#s6">決定前先試這件事</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>價目表上的數字不能直接比，因為三家計算的單位不同。步驟少、想快點做好選 Zapier；步驟多、需要分支選 Make；次數多、有人能維護主機選 n8n。</p></div>
+<h2 id="s1">計費單位差很多</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">平台</th>
+<th scope="col">算什麼</th>
+<th scope="col">白話解釋</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zapier</td>
+<td>任務（task）</td>
+<td>每個成功的動作算一次，觸發不算</td>
+</tr>
+<tr>
+<td>Make</td>
+<td>點數（credit）</td>
+<td>大致上每個模組動作算一點，AI 功能會更多</td>
+</tr>
+<tr>
+<td>n8n 雲端版</td>
+<td>執行（execution）</td>
+<td>整個流程跑一次算一次，不管幾個步驟</td>
+</tr>
+<tr>
+<td>n8n 自架版</td>
+<td>不計次</td>
+<td>但要付主機、備份和維護的時間</td>
+</tr>
+</tbody></table></div>
+<p>整理自 2026 年 9 月的查價資料<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s2">用同一個流程算一次</h2>
+<p>「表單送出 → 查客戶 → 判斷 → 寫入表格 → 通知 LINE」，共 1 個觸發加 4 個動作，一個月 1,000 次：</p>
+<figure class="ax-chart"><figcaption>一個月用掉的單位數（示範試算）</figcaption><div class="ax-bar"><span>Zapier：4 個動作</span><div class="ax-track"><i style="width:80.0%"></i></div><b>4,000 任務</b></div><div class="ax-bar"><span>Make：5 個模組</span><div class="ax-track"><i style="width:100.0%"></i></div><b>5,000 點</b></div><div class="ax-bar hl"><span>n8n：整個流程</span><div class="ax-track"><i style="width:20.0%"></i></div><b>1,000 次執行</b></div></figure>
+<p>再對照起始方案<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>：</p>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">平台</th>
+<th scope="col">免費額度</th>
+<th scope="col">付費起點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zapier</td>
+<td>每月 100 任務</td>
+<td>19.99 美元起</td>
+</tr>
+<tr>
+<td>Make</td>
+<td>每月 1,000 點</td>
+<td>12 美元，10,000 點</td>
+</tr>
+<tr>
+<td>n8n 雲端版</td>
+<td>以試用為主</td>
+<td>20 歐元（年繳），2,500 次執行</td>
+</tr>
+</tbody></table></div>
+<p>價格會變動，請以官網為準。注意 Zapier 的起始價不一定包含 4,000 任務，要選到對應的用量級距。</p>
+<h2 id="s3">依情況選</h2>
+<ol class="ax-steps"><li><div><strong>完全新手，只要串兩三個服務</strong><span>Zapier。支援的服務多，設定最直覺</span></div></li><li><div><strong>流程有分支、要處理多筆資料</strong><span>Make。畫面看得到資料怎麼流動</span></div></li><li><div><strong>量大、要接內部系統、資料不想出公司</strong><span>n8n 自架，前提是有人會維護主機</span></div></li><li><div><strong>都在 Google 裡完成</strong><span>先看 Apps Script 或 Workspace Studio<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>，可能不用另外付費</span></div></li><li><div><strong>都在 Microsoft 365 裡</strong><span>Power Automate</span></div></li></ol>
+<h2 id="s4">自架免費，真的比較便宜嗎？</h2>
+<p>主機一個月可能只要幾百元。但更新、備份、憑證到期、半夜掛掉，都要有人處理。如果每個月花你 3 小時，把時薪算進去，通常比雲端方案貴。</p>
+<p>適合自架的是：本來就有人管主機，或資料規定不能放在外部。</p>
+<h2 id="s5">省用量的三個方法</h2>
+<ul class="ax-check"><li>用 Webhook 取代每 5 分鐘檢查一次：有事才通知<sup class="cite"><a href="#ref-3" aria-label="參考資料 3">3</a></sup>，不會空跑</li><li>把過濾條件放在最前面：不需要處理的資料，第二步就停掉</li><li>多筆一起處理：100 列一次寫入，不要寫 100 次</li></ul>
+<h2 id="s6">決定前先試這件事</h2>
+<p>拿你真正要做的流程，三家各做到「能跑一次」，然後故意弄錯一筆資料。看誰的錯誤訊息你看得懂。之後每週會面對的是錯誤訊息，不是漂亮的介面。</p>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>之後可以搬家嗎？</summary><p>沒有一鍵轉移，流程要重做。所以先畫一張流程圖存起來，比存平台裡的設定更重要。</p>
+</details><details><summary>三家都支援 LINE 嗎？</summary><p>可以透過 LINE 的 Messaging API 串接，需要官方帳號，並留意推播訊息的則數費用。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-ai-automation"><span class="ax-course-k">想有人帶著做</span><strong>工作流程 AI 自動化實戰班</strong><span>12 小時。用自己的工作流程，實際做出一個自動化。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://renezander.com/guides/automation-platform-pricing-explained/" target="_blank" rel="noopener">René Zander：Automation platform pricing explained（2026/9 查價）</a></li><li id="ref-2"><a href="https://support.google.com/a/users/answer/16275487?hl=zh_hant-tw" target="_blank" rel="noopener">Google Workspace 學習中心：Workspace Studio 訓練與說明資源</a></li><li id="ref-3"><a href="https://zapier.com/blog/webhook-vs-api/" target="_blank" rel="noopener">Zapier：Webhook vs. API</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fn8n-make-zapier-comparison.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fn8n-make-zapier-comparison.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/n8n-make-zapier-comparison.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="copilot-in-excel-edit-mode.html" rel="next"><span>← 較新的文章</span>Copilot in Excel 怎麼用？三種模式與不會改壞檔案的流程</a><a href="api-key-leak-prevention.html" rel="prev"><span>較舊的文章 →</span>API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="auto" data-s="google 表單送出後自動寄確認信：不用買外掛，15 分鐘完成表單自動寄信用 google apps script 讓表單送出後自動寄出確認信，附完整程式碼、觸發條件設定、每日寄信上限與常見錯誤排除，新手也能照做。google 表單 自動寄信 google apps script 教學 表單確認信 gas 自動化流程自動化"><a href="google-form-auto-email-apps-script.html"><div class="ax-thumb"><img src="img/google-form-auto-email-apps-script.jpg" srcset="img/google-form-auto-email-apps-script-640.webp 640w, img/google-form-auto-email-apps-script.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="表單自動寄信示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="auto">流程自動化</span><h3>Google 表單送出後自動寄確認信：不用買外掛，15 分鐘完成</h3><p>用 Google Apps Script 讓表單送出後自動寄出確認信，附完整程式碼、觸發條件設定、每日寄信上限與常見錯誤排除，新手也能照做。</p><div class="ax-meta"><time datetime="2026-11-11">2026 年 11 月 11 日</time><span>4 分鐘</span></div></div></a></article><article class="ax-card" data-c="auto" data-s="line notify 停用後怎麼自動通知？用 messaging api 重做，含程式碼line notify 替代line notify 已於 2025 年 3 月底結束。教你改用 line 官方帳號 messaging api 推播到群組，附 apps script 程式、群組 id 取得方式與費用控制。line notify 替代 line messaging api 教學 line 自動通知 line bot 群組 gas line流程自動化"><a href="line-notify-alternative-messaging-api.html"><div class="ax-thumb"><img src="img/line-notify-alternative-messaging-api.jpg" srcset="img/line-notify-alternative-messaging-api-640.webp 640w, img/line-notify-alternative-messaging-api.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="LINE Notify 替代示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="auto">流程自動化</span><h3>LINE Notify 停用後怎麼自動通知？用 Messaging API 重做，含程式碼</h3><p>LINE Notify 已於 2025 年 3 月底結束。教你改用 LINE 官方帳號 Messaging API 推播到群組，附 Apps Script 程式、群組 ID 取得方式與費用控制。</p><div class="ax-meta"><time datetime="2026-11-27">2026 年 11 月 27 日</time><span>4 分鐘</span></div></div></a></article><article class="ax-card" data-c="agent" data-s="你需要的可能不是 ai agent：工作流程和代理的差別一次說清流程還是代理什麼都要做成 ai agent？用三個問題判斷該用固定流程、ai 加流程，還是代理。比較成本、可預測性，附客服分流實例。ai agent 是什麼 ai 工作流程 agent 和 workflow 差別 ai 自動化 選擇 ai 代理 導入ai agent"><a href="workflow-vs-agent.html"><div class="ax-thumb"><img src="img/workflow-vs-agent.jpg" srcset="img/workflow-vs-agent-640.webp 640w, img/workflow-vs-agent.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="流程還是代理示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="agent">AI Agent</span><h3>你需要的可能不是 AI Agent：工作流程和代理的差別一次說清</h3><p>什麼都要做成 AI Agent？用三個問題判斷該用固定流程、AI 加流程，還是代理。比較成本、可預測性，附客服分流實例。</p><div class="ax-meta"><time datetime="2026-12-10">2026 年 12 月 10 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

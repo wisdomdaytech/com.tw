@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提示詞怎麼寫？OpenAI 與 Anthropic 官方指南的共同重點｜智日未來科技</title>
+    <meta name="description" content="不用背一百個咒語。整理 OpenAI 與 Anthropic 官方提示詞指南的共同原則，拆成五個零件，附三組改寫前後對照與可複製範本。">
+    <meta name="keywords" content="提示詞怎麼寫,Prompt 教學,ChatGPT 提示詞,提示詞範本,AI 指令">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/prompt-writing-five-parts.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/prompt-writing-five-parts.html">
+    <meta property="og:title" content="提示詞怎麼寫？OpenAI 與 Anthropic 官方指南的共同重點">
+    <meta property="og:description" content="不用背一百個咒語。整理 OpenAI 與 Anthropic 官方提示詞指南的共同原則，拆成五個零件，附三組改寫前後對照與可複製範本。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/prompt-writing-five-parts.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="提示詞五個零件示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-10-26T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="生成式 AI 入門">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/prompt-writing-five-parts.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/prompt-writing-five-parts.html","headline":"提示詞怎麼寫？OpenAI 與 Anthropic 官方指南的共同重點","description":"不用背一百個咒語。整理 OpenAI 與 Anthropic 官方提示詞指南的共同原則，拆成五個零件，附三組改寫前後對照與可複製範本。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/prompt-writing-five-parts.jpg"],"datePublished":"2026-10-26T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"生成式 AI 入門","keywords":"提示詞怎麼寫, Prompt 教學, ChatGPT 提示詞, 提示詞範本, AI 指令","wordCount":1029,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Anthropic 官方文件：Prompting best practices","url":"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"},{"@type":"CreativeWork","name":"OpenAI Help Center：Prompt engineering best practices for ChatGPT","url":"https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"提示詞怎麼寫？OpenAI 與 Anthropic 官方指南的共同重點","item":"https://wisdomdaytech.github.io/com.tw/insights/prompt-writing-five-parts.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"要用英文寫提示詞嗎？","acceptedAnswer":{"@type":"Answer","text":"日常工作用中文就好。專有名詞可以附上英文，避免翻譯不同。"}},{"@type":"Question","name":"「你是一位資深專家」有用嗎？","acceptedAnswer":{"@type":"Answer","text":"給角色可以影響語氣和切入角度，但不會讓它知道你沒提供的事。先補資料，再加角色。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#basics">生成式 AI 入門</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="basics" href="index.html#basics">生成式 AI 入門</a>
+                <h1>提示詞怎麼寫？OpenAI 與 Anthropic 官方指南的共同重點</h1>
+                <div class="ax-meta"><time datetime="2026-10-26">2026 年 10 月 26 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/prompt-writing-five-parts.jpg" srcset="img/prompt-writing-five-parts-640.webp 640w, img/prompt-writing-five-parts.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="提示詞五個零件示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">為什麼 AI 老是給你「很空」的答案</a></li><li><a href="#s2">五個零件</a></li><li><a href="#s3">三組改寫</a></li><li><a href="#s4">官方指南都提到的三個技巧</a></li><li><a href="#s5">帶走這個範本</a></li><li><a href="#s6">不滿意時，別整段重寫</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>好的提示詞只有五個零件：對象、目的、資料、格式、限制。少一個，AI 就用猜的。不必背咒語，把你會跟新同事交代的事寫下來就對了。</p></div>
+<h2 id="s1">為什麼 AI 老是給你「很空」的答案</h2>
+<p>你說「幫我寫一封信」，它不知道寫給誰、為什麼寫、能不能提價格，只好寫一封誰都適用的信。那就是你看到的空話。</p>
+<p>Anthropic 的文件把 AI 比喻成「很聰明但剛到職的員工」，並給了一個檢查法：把提示詞拿給不了解背景的同事，如果他會困惑，AI 也會<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s2">五個零件</h2>
+<ol class="ax-steps"><li><div><strong>對象</strong><span>誰會看？他已經知道什麼？</span></div></li><li><div><strong>目的</strong><span>看完之後，你希望他做什麼？</span></div></li><li><div><strong>資料</strong><span>可以使用哪些內容？貼上來，並清楚標示範圍</span></div></li><li><div><strong>格式</strong><span>幾個字、表格還是條列、什麼語氣</span></div></li><li><div><strong>限制</strong><span>不能提什麼、不確定時怎麼辦</span></div></li></ol>
+<p>最常被省略的是最後一個。請固定加上這句：「資料裡沒有的，請寫『未提及』，不要推測。」</p>
+<h2 id="s3">三組改寫</h2>
+<div class="ax-table ax-compare"><table><thead><tr><th scope="col">原本</th><th scope="col">改寫後</th></tr></thead><tbody><tr><td>幫我寫信給廠商</td><td>寫信給第一次合作的包裝廠，約下週三下午看 A12 樣品。120 字內，列出兩個時間。先不要提訂購數量。</td></tr><tr><td>整理這份資料</td><td>把下面 20 則留言分成「物流、品質、客服」，每類寫數量和一則原句。分不出來的放「待判斷」。</td></tr><tr><td>幫我想行銷文案</td><td>給第一次來店的上班族，介紹平日午餐。寫 5 句，每句 20 字內，各用不同理由。不用「絕對、最、第一」。</td></tr></tbody></table></div>
+<h2 id="s4">官方指南都提到的三個技巧</h2>
+<p><strong>給範例。</strong> 想要固定格式，直接貼兩三個你滿意的成品。Anthropic 建議 3 到 5 個範例效果最好<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>；OpenAI 也把提供範例列為基本做法<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。</p>
+<p><strong>把資料和指令分開。</strong> 用三個引號或標題把貼上的內容框起來，AI 才不會把文章裡的句子當成命令<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。</p>
+<p><strong>長文件放前面，問題放最後。</strong> 內容很長時，先貼資料再提問。Anthropic 的測試中，這樣做最多能讓回答品質提升約三成<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s5">帶走這個範本</h2>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>【對象】這份內容要給＿＿看，他已經知道＿＿。
+【目的】希望他看完後＿＿。
+【資料】只能使用下面三個引號內的內容。
+&quot;&quot;&quot;
+（貼上資料）
+&quot;&quot;&quot;
+【格式】請用＿＿呈現，＿＿字以內，語氣＿＿。
+【限制】不要提到＿＿。資料沒有的寫「未提及」。
+開始前，如果缺少必要資訊，請先問我最多 3 個問題。</code></pre></div>
+<p>最後一行特別好用。讓 AI 先發問，你就會發現自己哪裡沒講清楚。</p>
+<h2 id="s6">不滿意時，別整段重寫</h2>
+<p>指出一個具體問題，一次改一件事：「第二段太長，縮成兩句」「語氣再客氣一點，但保留期限」。說「再好一點」，它只能再猜一次。</p>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>要用英文寫提示詞嗎？</summary><p>日常工作用中文就好。專有名詞可以附上英文，避免翻譯不同。</p>
+</details><details><summary>「你是一位資深專家」有用嗎？</summary><p>給角色可以影響語氣和切入角度，但不會讓它知道你沒提供的事。先補資料，再加角色。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-ai-essential"><span class="ax-course-k">想有人帶著做</span><strong>人人都該會的生成式 AI 應用班</strong><span>6 小時。從提問、查證到資料安全，建立基本功。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct" target="_blank" rel="noopener">Anthropic 官方文件：Prompting best practices</a></li><li id="ref-2"><a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener">OpenAI Help Center：Prompt engineering best practices for ChatGPT</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fprompt-writing-five-parts.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fprompt-writing-five-parts.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/prompt-writing-five-parts.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="clean-data-before-ai.html" rel="next"><span>← 較新的文章</span>把 Excel 丟給 AI 之前，先花 10 分鐘整理這五個地方</a><a href="excel-copilot-function-retired.html" rel="prev"><span>較舊的文章 →</span>Excel 的 =COPILOT() 函數停用了：出現 #NAME? 怎麼辦、改用什麼</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="basics" data-s="chatgpt、claude、gemini 怎麼選？用你手上的工作測一次就知道三大 ai 怎麼選chatgpt、claude、gemini 哪個好用？與其看排行榜，不如拿自己的三件工作各測一次。附 30 分鐘測試表、評分標準與選擇原則。chatgpt claude gemini 比較 ai 工具推薦 生成式 ai 怎麼選 ai 工具比較 2026生成式 ai 入門"><a href="choose-chatgpt-claude-gemini.html"><div class="ax-thumb"><img src="img/choose-chatgpt-claude-gemini.jpg" srcset="img/choose-chatgpt-claude-gemini-640.webp 640w, img/choose-chatgpt-claude-gemini.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="三大 AI 怎麼選示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="basics">生成式 AI 入門</span><h3>ChatGPT、Claude、Gemini 怎麼選？用你手上的工作測一次就知道</h3><p>ChatGPT、Claude、Gemini 哪個好用？與其看排行榜，不如拿自己的三件工作各測一次。附 30 分鐘測試表、評分標準與選擇原則。</p><div class="ax-meta"><time datetime="2026-10-21">2026 年 10 月 21 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="basics" data-s="ai 為什麼會一本正經地亂講？三分鐘查證法ai 幻覺與查證ai 幻覺的原因是考試制度獎勵猜答案。用 openai 的研究數據說明為什麼會發生，並提供三分鐘查證流程、高風險內容清單與提示詞。ai 幻覺 chatgpt 亂講 ai 查證 ai 錯誤答案 生成式 ai 正確性生成式 ai 入門"><a href="ai-hallucination-fact-check.html"><div class="ax-thumb"><img src="img/ai-hallucination-fact-check.jpg" srcset="img/ai-hallucination-fact-check-640.webp 640w, img/ai-hallucination-fact-check.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="AI 幻覺與查證示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="basics">生成式 AI 入門</span><h3>AI 為什麼會一本正經地亂講？三分鐘查證法</h3><p>AI 幻覺的原因是考試制度獎勵猜答案。用 OpenAI 的研究數據說明為什麼會發生，並提供三分鐘查證流程、高風險內容清單與提示詞。</p><div class="ax-meta"><time datetime="2026-11-04">2026 年 11 月 4 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="safe" data-s="哪些資料不能貼給 ai？紅黃綠燈分類，附三大工具的隱私設定什麼不能貼給 ai客戶名單、合約、薪資能不能貼給 chatgpt？用紅黃綠燈快速判斷，附 chatgpt、gemini、claude 的訓練與保留設定，以及去識別化做法。chatgpt 隱私 資料外洩 ai 不能輸入的資料 關閉 chatgpt 訓練 去識別化資安與法規"><a href="what-not-to-paste-into-ai.html"><div class="ax-thumb"><img src="img/what-not-to-paste-into-ai.jpg" srcset="img/what-not-to-paste-into-ai-640.webp 640w, img/what-not-to-paste-into-ai.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="什麼不能貼給 AI示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="safe">資安與法規</span><h3>哪些資料不能貼給 AI？紅黃綠燈分類，附三大工具的隱私設定</h3><p>客戶名單、合約、薪資能不能貼給 ChatGPT？用紅黃綠燈快速判斷，附 ChatGPT、Gemini、Claude 的訓練與保留設定，以及去識別化做法。</p><div class="ax-meta"><time datetime="2026-10-30">2026 年 10 月 30 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 一直改不好？先寫一頁需求，再讓 AI 動手｜智日未來科技</title>
+    <meta name="description" content="AI 寫程式愈改愈亂，多半是需求沒講清楚。教你讓 AI 反過來訪問你，產出一頁規格，附訂便當小工具的完整範例與驗收條件寫法。">
+    <meta name="keywords" content="Vibe Coding 需求,PRD 範本,AI 寫程式 技巧,規格文件,Claude Code 教學">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/prd-for-vibe-coding.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/prd-for-vibe-coding.html">
+    <meta property="og:title" content="Vibe Coding 一直改不好？先寫一頁需求，再讓 AI 動手">
+    <meta property="og:description" content="AI 寫程式愈改愈亂，多半是需求沒講清楚。教你讓 AI 反過來訪問你，產出一頁規格，附訂便當小工具的完整範例與驗收條件寫法。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/prd-for-vibe-coding.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="一頁需求文件示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-11-07T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="Vibe Coding">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/prd-for-vibe-coding.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/prd-for-vibe-coding.html","headline":"Vibe Coding 一直改不好？先寫一頁需求，再讓 AI 動手","description":"AI 寫程式愈改愈亂，多半是需求沒講清楚。教你讓 AI 反過來訪問你，產出一頁規格，附訂便當小工具的完整範例與驗收條件寫法。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/prd-for-vibe-coding.jpg"],"datePublished":"2026-11-07T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"Vibe Coding","keywords":"Vibe Coding 需求, PRD 範本, AI 寫程式 技巧, 規格文件, Claude Code 教學","wordCount":1039,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Claude Code 官方文件：最佳實踐（繁體中文）","url":"https://code.claude.com/docs/zh-TW/best-practices.md"},{"@type":"CreativeWork","name":"Veracode：2026 GenAI Code Security Report","url":"https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"Vibe Coding 一直改不好？先寫一頁需求，再讓 AI 動手","item":"https://wisdomdaytech.github.io/com.tw/insights/prd-for-vibe-coding.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"規格要寫多長？","acceptedAnswer":{"@type":"Answer","text":"一頁。寫到第三頁，代表第一版做太大了，先砍一半功能。"}},{"@type":"Question","name":"改需求時要怎麼做？","acceptedAnswer":{"@type":"Answer","text":"先改規格，再請 AI 比對「規格和目前程式的差異」。只在對話裡口頭改，幾次之後就沒人知道哪個才對。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#code">Vibe Coding</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="code" href="index.html#code">Vibe Coding</a>
+                <h1>Vibe Coding 一直改不好？先寫一頁需求，再讓 AI 動手</h1>
+                <div class="ax-meta"><time datetime="2026-11-07">2026 年 11 月 7 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/prd-for-vibe-coding.jpg" srcset="img/prd-for-vibe-coding-640.webp 640w, img/prd-for-vibe-coding.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="一頁需求文件示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">你腦中有畫面，AI 沒有</a></li><li><a href="#s2">讓 AI 反過來問你</a></li><li><a href="#s3">一頁規格長這樣</a></li><li><a href="#s4">驗收條件要能回答「是」或「否」</a></li><li><a href="#s5">開始製作的順序</a></li><li><a href="#s6">會碰到別人資料時，多加一段</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>程式改到第八次還是不對時，問題通常在第一句話。先請 AI 訪問你，把答案整理成一頁規格，再開一個新對話照著做。前面多花 15 分鐘，後面少改十次。</p></div>
+<h2 id="s1">你腦中有畫面，AI 沒有</h2>
+<p>「幫我做一個訂便當系統」，你心裡想的是：早上十點半截止、每人只能訂一份、總務要一次複製全部。這些你沒說，AI 只好自己決定，然後做出購物車和會員等級。</p>
+<h2 id="s2">讓 AI 反過來問你</h2>
+<p>Claude Code 的官方文件建議，還沒想清楚時，請 AI 採訪你，直到足以寫成規格檔，再用全新的對話開始製作<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。中文可以這樣說：</p>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>我想做一個公司內部訂便當的小工具，但還沒想清楚。
+請一次問我一個問題，優先問「答案不同，做法就會不同」的問題。
+問到足以寫出規格為止，最多 10 題。
+最後整理成一頁規格，包含：誰會用、流程、規則、畫面、不做的事、驗收條件。
+現在還不要寫程式。</code></pre></div>
+<p>好的問題會像這樣：截止後可以改嗎？訂錯了誰能取消？便當店每天不一樣嗎？需不需要記錄誰付過錢？每一題都會改變程式怎麼寫。</p>
+<h2 id="s3">一頁規格長這樣</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">段落</th>
+<th scope="col">訂便當工具的範例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>誰會用</td>
+<td>員工 20 人用手機訂；總務 1 人用電腦統計</td>
+</tr>
+<tr>
+<td>流程</td>
+<td>總務早上貼菜單 → 員工選一項 → 10:30 鎖定 → 總務複製訂單</td>
+</tr>
+<tr>
+<td>規則</td>
+<td>每人一份；截止前可改；截止後只有總務能改</td>
+</tr>
+<tr>
+<td>畫面</td>
+<td>員工頁：菜單、我的選擇；總務頁：統計、未訂名單</td>
+</tr>
+<tr>
+<td>不做的事</td>
+<td>線上付款、會員點數、推薦餐廳</td>
+</tr>
+<tr>
+<td>驗收條件</td>
+<td>見下方</td>
+</tr>
+</tbody></table></div>
+<p>「不做的事」很值得寫。它能擋住 AI 的熱心，也能擋住你自己做到一半想加的功能。</p>
+<h2 id="s4">驗收條件要能回答「是」或「否」</h2>
+<div class="ax-table ax-compare"><table><thead><tr><th scope="col">沒辦法驗收</th><th scope="col">可以驗收</th></tr></thead><tbody><tr><td>操作要簡單</td><td>員工打開頁面後，兩次點擊內完成訂餐</td></tr><tr><td>截止功能要正常</td><td>把時間設成 10:31，員工按送出會看到「今日已截止」</td></tr><tr><td>統計要正確</td><td>輸入 5 筆測試訂單，總務頁數量與總額相符</td></tr></tbody></table></div>
+<p>右邊的寫法，AI 可以自己跑一次檢查，你也不必每次從頭試。</p>
+<h2 id="s5">開始製作的順序</h2>
+<ol class="ax-steps"><li><div><strong>開新對話</strong><span>只給規格，不帶前面討論的雜訊</span></div></li><li><div><strong>先做一條路</strong><span>員工訂餐到總務看到，用假資料</span></div></li><li><div><strong>驗收後再加</strong><span>截止、修改、未訂名單，一次一項</span></div></li><li><div><strong>出錯兩次就停</strong><span>回到規格補一句說明，再開新對話重來</span></div></li></ol>
+<p>第四點也來自官方建議：同一個問題修正兩次還是錯，重新開始通常比第三次修正有效<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s6">會碰到別人資料時，多加一段</h2>
+<p>有登入、姓名或付款紀錄，請在規格加上「誰能看到什麼」。Veracode 的測試顯示，AI 寫程式的整體安全通過率平均只有 56%<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>，它不會主動替你想到權限問題。</p>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>規格要寫多長？</summary><p>一頁。寫到第三頁，代表第一版做太大了，先砍一半功能。</p>
+</details><details><summary>改需求時要怎麼做？</summary><p>先改規格，再請 AI 比對「規格和目前程式的差異」。只在對話裡口頭改，幾次之後就沒人知道哪個才對。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-vibe-coding"><span class="ax-course-k">想有人帶著做</span><strong>Vibe Coding AI 軟體開發班</strong><span>12 小時。用 AI 做出工具，並學會測試與保護資料。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://code.claude.com/docs/zh-TW/best-practices.md" target="_blank" rel="noopener">Claude Code 官方文件：最佳實踐（繁體中文）</a></li><li id="ref-2"><a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/" target="_blank" rel="noopener">Veracode：2026 GenAI Code Security Report</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fprd-for-vibe-coding.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fprd-for-vibe-coding.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/prd-for-vibe-coding.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="ai-video-prompt-camera.html" rel="next"><span>← 較新的文章</span>AI 影片提示詞怎麼寫？五段公式加上八個鏡頭用語</a><a href="structured-interview-questions-ai.html" rel="prev"><span>較舊的文章 →</span>面試總是憑感覺？用 AI 做一份結構化面試題與評分表</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="code" data-s="vibe coding 新手第一個作品：做一個打開就能用的報價計算機第一個 vibe coding 作品不會寫程式也能完成的第一個 vibe coding 練習：用一個 html 檔做報價計算機。附完整提示詞、驗收方法與常見卡關排除。vibe coding 教學 vibe coding 新手 ai 寫程式 不會寫程式 做工具 html 小工具vibe coding"><a href="vibe-coding-first-tool.html"><div class="ax-thumb"><img src="img/vibe-coding-first-tool.jpg" srcset="img/vibe-coding-first-tool-640.webp 640w, img/vibe-coding-first-tool.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="第一個 Vibe Coding 作品示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="code">Vibe Coding</span><h3>Vibe Coding 新手第一個作品：做一個打開就能用的報價計算機</h3><p>不會寫程式也能完成的第一個 Vibe Coding 練習：用一個 HTML 檔做報價計算機。附完整提示詞、驗收方法與常見卡關排除。</p><div class="ax-meta"><time datetime="2026-10-28">2026 年 10 月 28 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="code" data-s="api 金鑰外洩怎麼辦？vibe coding 新手最常犯的錯與急救步驟api 金鑰外洩ai 寫的程式常把 api 金鑰寫死在檔案裡。說明為什麼刪掉也沒用、五分鐘急救流程、正確存放方式，以及請 ai 檢查的提示詞。api key 外洩 api 金鑰 github 金鑰外洩 .env 教學 vibe coding 資安vibe coding"><a href="api-key-leak-prevention.html"><div class="ax-thumb"><img src="img/api-key-leak-prevention.jpg" srcset="img/api-key-leak-prevention-640.webp 640w, img/api-key-leak-prevention.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="API 金鑰外洩示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="code">Vibe Coding</span><h3>API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟</h3><p>AI 寫的程式常把 API 金鑰寫死在檔案裡。說明為什麼刪掉也沒用、五分鐘急救流程、正確存放方式，以及請 AI 檢查的提示詞。</p><div class="ax-meta"><time datetime="2026-11-18">2026 年 11 月 18 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="agent" data-s="agent skills 是什麼？把你的 sop 變成 ai 會照做的工作手冊agent skillsagent skills 用一個 skill.md 檔案教 ai 固定的做事方法。說明它和提示詞、專案指示的差別，附客訴回信 skill 完整範例與測試方法。agent skills skill.md claude skills 教學 ai sop ai 工作流程ai agent"><a href="agent-skills-explained.html"><div class="ax-thumb"><img src="img/agent-skills-explained.jpg" srcset="img/agent-skills-explained-640.webp 640w, img/agent-skills-explained.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="Agent Skills示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="agent">AI Agent</span><h3>Agent Skills 是什麼？把你的 SOP 變成 AI 會照做的工作手冊</h3><p>Agent Skills 用一個 SKILL.md 檔案教 AI 固定的做事方法。說明它和提示詞、專案指示的差別，附客訴回信 Skill 完整範例與測試方法。</p><div class="ax-meta"><time datetime="2026-11-09">2026 年 11 月 9 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

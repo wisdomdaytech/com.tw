@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Cowork 入門：把一整個資料夾的雜事交出去｜智日未來科技</title>
+    <meta name="description" content="Claude Cowork 能讀寫你指定的資料夾，直接交出 Excel、簡報與文件。說明需要的方案、設定步驟、三個新手任務與必做的安全設定。">
+    <meta name="keywords" content="Claude Cowork 教學,Claude Cowork 是什麼,AI 整理檔案,Claude 桌面版">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/claude-cowork-beginner-guide.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/claude-cowork-beginner-guide.html">
+    <meta property="og:title" content="Claude Cowork 入門：把一整個資料夾的雜事交出去">
+    <meta property="og:description" content="Claude Cowork 能讀寫你指定的資料夾，直接交出 Excel、簡報與文件。說明需要的方案、設定步驟、三個新手任務與必做的安全設定。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/claude-cowork-beginner-guide.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Claude Cowork 入門示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-11-17T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-23T18:00:00+08:00">
+    <meta property="article:section" content="AI Agent">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/claude-cowork-beginner-guide.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/claude-cowork-beginner-guide.html","headline":"Claude Cowork 入門：把一整個資料夾的雜事交出去","description":"Claude Cowork 能讀寫你指定的資料夾，直接交出 Excel、簡報與文件。說明需要的方案、設定步驟、三個新手任務與必做的安全設定。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/claude-cowork-beginner-guide.jpg"],"datePublished":"2026-11-17T08:00:00+08:00","dateModified":"2026-12-23T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"AI Agent","keywords":"Claude Cowork 教學, Claude Cowork 是什麼, AI 整理檔案, Claude 桌面版","wordCount":978,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Claude 說明中心：Get started with Claude Cowork","url":"https://support.claude.com/en/articles/13345190-get-started-with-cowork"},{"@type":"CreativeWork","name":"Claude 說明中心：Schedule recurring tasks in Cowork","url":"https://support.claude.com/en/articles/13854387"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"Claude Cowork 入門：把一整個資料夾的雜事交出去","item":"https://wisdomdaytech.github.io/com.tw/insights/claude-cowork-beginner-guide.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"會不會把我的檔案刪掉？","acceptedAnswer":{"@type":"Answer","text":"永久刪除前預設會詢問，但覆蓋、改名也可能造成麻煩。所以第一次一定用複製的資料夾。"}},{"@type":"Question","name":"和 Claude Code 有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"Cowork 偏向文件、表格這類辦公工作；Claude Code 是用來寫程式的。不寫程式的人從 Cowork 開始。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#agent">AI Agent</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="agent" href="index.html#agent">AI Agent</a>
+                <h1>Claude Cowork 入門：把一整個資料夾的雜事交出去</h1>
+                <div class="ax-meta"><time datetime="2026-11-17">2026 年 11 月 17 日</time><span>約 3 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/claude-cowork-beginner-guide.jpg" srcset="img/claude-cowork-beginner-guide-640.webp 640w, img/claude-cowork-beginner-guide.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="Claude Cowork 入門示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">它和聊天差在哪</a></li><li><a href="#s2">開始之前</a></li><li><a href="#s3">三個適合新手的任務</a></li><li><a href="#s4">怎麼檢查成果</a></li><li><a href="#s5">安全設定</a></li><li><a href="#s6">用熟之後</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>一般聊天是「你問它答」，Cowork 是「你說要什麼成果，它在你指定的資料夾裡做完」。第一次請用複製出來的資料夾練習，任務選整理收據或重新命名這類做錯也沒關係的事。</p></div>
+<h2 id="s1">它和聊天差在哪</h2>
+<div class="ax-table ax-compare"><table><thead><tr><th scope="col">聊天</th><th scope="col">Cowork</th></tr></thead><tbody><tr><td>一次貼一個檔案</td><td>直接看整個資料夾</td></tr><tr><td>給你文字，自己貼進 Excel</td><td>直接產生 Excel、簡報、文件</td></tr><tr><td>每一步都要你接著問</td><td>自己規劃步驟，做完交成果</td></tr></tbody></table></div>
+<h2 id="s2">開始之前</h2>
+<p>Cowork 需要付費方案。要讓它使用電腦裡的檔案，需要安裝 Mac 或 Windows 的桌面版，過程中要保持連網<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。它只能讀寫你連接的資料夾，永久刪除檔案前預設會先問你<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<ol class="ax-steps"><li><div><strong>建立練習資料夾</strong><span>複製一份檔案進去，不要用原始資料夾</span></div></li><li><div><strong>連接資料夾</strong><span>只選這一個，不要選整個「文件」或桌面</span></div></li><li><div><strong>選核准方式</strong><span>新手選手動核准，看懂它每一步在做什麼</span></div></li><li><div><strong>交代任務</strong><span>說清楚成果、規則和不能做的事</span></div></li><li><div><strong>檢查成果</strong><span>先看數量對不對，再抽查內容</span></div></li></ol>
+<h2 id="s3">三個適合新手的任務</h2>
+<p><strong>任務一：整理收據</strong></p>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>請讀取資料夾裡所有收據圖片和 PDF，建立「十月報帳.xlsx」。
+欄位：日期、店家、項目、金額、檔名。
+看不清楚的不要猜，金額留空並在備註寫「請確認」。
+不要改動或刪除任何原始檔案。
+完成後告訴我：共幾個檔案、成功幾筆、待確認幾筆、總金額。</code></pre></div>
+<p><strong>任務二：重新命名檔案。</strong> 請它先列出「原檔名→新檔名」對照表，你同意後再執行，而且只改複製的那份。</p>
+<p><strong>任務三：從會議紀錄做簡報。</strong> 給它三份紀錄，請它做五頁簡報，每頁標示內容來自哪一份。</p>
+<h2 id="s4">怎麼檢查成果</h2>
+<p>看總數最有效率。資料夾有 23 個檔案，它說整理了 21 筆、2 筆待確認，數字對得上，再抽查 5 筆金額。如果它只說「已全部完成」，請它補上清單。</p>
+<h2 id="s5">安全設定</h2>
+<ul class="ax-check"><li>資料夾裡沒有密碼檔、合約正本、客戶個資</li><li>敏感的連接器設成每次詢問</li><li>只有完全信任的任務才跳過核准</li><li>不讓它同時讀陌生網站又能寄信</li><li>重要資料夾有備份</li></ul>
+<p>官方也提醒，因為它會自己動作又能連網，風險和一般聊天不同，執行前要看過它的計畫<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s6">用熟之後</h2>
+<p>固定要做的工作可以排程，頻率有每小時、每天、平日或每週。排程任務會在遠端執行，電腦睡眠也沒關係；但指定要用本機資料夾的任務，電腦就必須開著<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。</p>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>會不會把我的檔案刪掉？</summary><p>永久刪除前預設會詢問，但覆蓋、改名也可能造成麻煩。所以第一次一定用複製的資料夾。</p>
+</details><details><summary>和 Claude Code 有什麼不同？</summary><p>Cowork 偏向文件、表格這類辦公工作；Claude Code 是用來寫程式的。不寫程式的人從 Cowork 開始。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-cluade-master"><span class="ax-course-k">想有人帶著做</span><strong>Claude／Codex 全能 AI Agent 大師班</strong><span>12 小時。讓 AI 代理處理檔案與多步驟工作。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://support.claude.com/en/articles/13345190-get-started-with-cowork" target="_blank" rel="noopener">Claude 說明中心：Get started with Claude Cowork</a></li><li id="ref-2"><a href="https://support.claude.com/en/articles/13854387" target="_blank" rel="noopener">Claude 說明中心：Schedule recurring tasks in Cowork</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 23 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fclaude-cowork-beginner-guide.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fclaude-cowork-beginner-guide.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/claude-cowork-beginner-guide.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="api-key-leak-prevention.html" rel="next"><span>← 較新的文章</span>API 金鑰外洩怎麼辦？Vibe Coding 新手最常犯的錯與急救步驟</a><a href="ai-shift-scheduling-labor-law.html" rel="prev"><span>較舊的文章 →</span>AI 排班可行嗎？先把勞基法規則寫清楚，再讓電腦排</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="agent" data-s="agent skills 是什麼？把你的 sop 變成 ai 會照做的工作手冊agent skillsagent skills 用一個 skill.md 檔案教 ai 固定的做事方法。說明它和提示詞、專案指示的差別，附客訴回信 skill 完整範例與測試方法。agent skills skill.md claude skills 教學 ai sop ai 工作流程ai agent"><a href="agent-skills-explained.html"><div class="ax-thumb"><img src="img/agent-skills-explained.jpg" srcset="img/agent-skills-explained-640.webp 640w, img/agent-skills-explained.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="Agent Skills示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="agent">AI Agent</span><h3>Agent Skills 是什麼？把你的 SOP 變成 AI 會照做的工作手冊</h3><p>Agent Skills 用一個 SKILL.md 檔案教 AI 固定的做事方法。說明它和提示詞、專案指示的差別，附客訴回信 Skill 完整範例與測試方法。</p><div class="ax-meta"><time datetime="2026-11-09">2026 年 11 月 9 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="agent" data-s="「養龍蝦」openclaw 值得裝嗎？資安署五項建議的白話版openclaw 安全指南openclaw（龍蝦）能替你收信、排程、操作電腦，風險也比較高。把資安署的五項防護建議翻成白話，附適合對象判斷與移除檢查表。openclaw 是什麼 養龍蝦 ai openclaw 安全 ai agent 資安 龍蝦 ai 安裝ai agent"><a href="openclaw-safety-guide.html"><div class="ax-thumb"><img src="img/openclaw-safety-guide.jpg" srcset="img/openclaw-safety-guide-640.webp 640w, img/openclaw-safety-guide.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="OpenClaw 安全指南示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="agent">AI Agent</span><h3>「養龍蝦」OpenClaw 值得裝嗎？資安署五項建議的白話版</h3><p>OpenClaw（龍蝦）能替你收信、排程、操作電腦，風險也比較高。把資安署的五項防護建議翻成白話，附適合對象判斷與移除檢查表。</p><div class="ax-meta"><time datetime="2026-11-25">2026 年 11 月 25 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="safe" data-s="提示詞注入是什麼？一封信就可能讓你的 ai 助理聽別人的話提示詞注入提示詞注入（prompt injection）讓惡意內容操控 ai。用一封廠商來信示範攻擊過程，說明為什麼難以根除，以及一般人做得到的五個防護。提示詞注入 prompt injection ai 資安 ai agent 風險 ai 瀏覽器 安全資安與法規"><a href="prompt-injection-explained.html"><div class="ax-thumb"><img src="img/prompt-injection-explained.jpg" srcset="img/prompt-injection-explained-640.webp 640w, img/prompt-injection-explained.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="提示詞注入示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="safe">資安與法規</span><h3>提示詞注入是什麼？一封信就可能讓你的 AI 助理聽別人的話</h3><p>提示詞注入（Prompt Injection）讓惡意內容操控 AI。用一封廠商來信示範攻擊過程，說明為什麼難以根除，以及一般人做得到的五個防護。</p><div class="ax-meta"><time datetime="2026-11-10">2026 年 11 月 10 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>
