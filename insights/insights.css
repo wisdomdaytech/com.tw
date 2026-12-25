@@ -56,7 +56,7 @@ a.ax-chip:hover{text-decoration:underline;text-underline-offset:4px}
 .ax-check li:after{content:"";position:absolute;left:.52rem;top:.98rem;width:5px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;rotate:40deg}
 .ax-table{overflow-x:auto;border:1px solid var(--ax-line);border-radius:12px;background:var(--surface)}
 .ax-table table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.65}
-.ax-table th,.ax-table td{padding:.8rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--ax-line)}
+.ax-table th,.ax-table td{padding:.8rem 1rem;white-space:normal;min-width:4.5em;text-align:left;vertical-align:top;border-bottom:1px solid var(--ax-line)}
 .ax-table tr:last-child td{border-bottom:0}
 .ax-table th{background:var(--surface-soft);font-weight:700}
 .ax-compare table{table-layout:fixed}.ax-compare td+td,.ax-compare th+th{border-left:1px solid var(--ax-line)}
