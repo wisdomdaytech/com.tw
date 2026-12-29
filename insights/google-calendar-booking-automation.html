@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>預約怎麼自動排進 Google 日曆？免費預約頁與表單做法，避免撞期｜智日未來科技</title>
+    <meta name="description" content="客人選好時間，Google 日曆自動建立行程並擋掉撞期。比較內建預約頁與 Google 表單加 Apps Script 兩種做法，附測試過邏輯的程式碼與檢查表。">
+    <meta name="keywords" content="Google 日曆 預約,線上預約 免費,Google 表單 日曆,預約系統,Apps Script 日曆,預約時間表">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html">
+    <meta property="og:title" content="預約怎麼自動排進 Google 日曆？免費預約頁與表單做法，避免撞期">
+    <meta property="og:description" content="客人選好時間，Google 日曆自動建立行程並擋掉撞期。比較內建預約頁與 Google 表單加 Apps Script 兩種做法，附測試過邏輯的程式碼與檢查表。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/google-calendar-booking-automation.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="預約自動排日曆示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-26T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-26T18:00:00+08:00">
+    <meta property="article:section" content="流程自動化">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html","headline":"預約怎麼自動排進 Google 日曆？免費預約頁與表單做法，避免撞期","description":"客人選好時間，Google 日曆自動建立行程並擋掉撞期。比較內建預約頁與 Google 表單加 Apps Script 兩種做法，附測試過邏輯的程式碼與檢查表。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/google-calendar-booking-automation.jpg"],"datePublished":"2026-12-26T08:00:00+08:00","dateModified":"2026-12-26T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"流程自動化","keywords":"Google 日曆 預約, 線上預約 免費, Google 表單 日曆, 預約系統, Apps Script 日曆, 預約時間表","wordCount":3395,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Google 日曆說明：Compare premium features for appointment schedules","url":"https://support.google.com/calendar/answer/16287038?hl=en"},{"@type":"CreativeWork","name":"Google 日曆說明：Create an appointment schedule in Google Calendar","url":"https://support.google.com/calendar/answer/10729749"},{"@type":"CreativeWork","name":"Google Apps Script：Class Lock","url":"https://developers.google.com/apps-script/reference/lock/lock?hl=zh-tw"},{"@type":"CreativeWork","name":"Google Apps Script：Class CalendarApp","url":"https://developers.google.com/apps-script/reference/calendar/calendar-app"},{"@type":"CreativeWork","name":"Google Apps Script：Installable triggers","url":"https://developers.google.com/apps-script/guides/triggers/installable"},{"@type":"CreativeWork","name":"Google Apps Script：Quotas for Google Services","url":"https://developers.google.com/apps-script/guides/services/quotas"},{"@type":"CreativeWork","name":"Gemini Apps Help：Create & manage your calendar events with Gemini Apps","url":"https://support.google.com/gemini/answer/15305236"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"預約怎麼自動排進 Google 日曆？免費預約頁與表單做法，避免撞期","item":"https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"客人可以自己取消嗎？","acceptedAnswer":{"@type":"Answer","text":"內建預約頁的確認信會提供管理預約的方式。表單做法則需要客人聯絡你，刪掉日曆行程後，那個時段就會重新開放。"}},{"@type":"Question","name":"可以收訂金嗎？","acceptedAnswer":{"@type":"Answer","text":"內建預約頁的收款需要特定付費方案，而且要看所在地區是否支援。簡單的做法是確認後，另外傳付款連結。"}},{"@type":"Question","name":"有兩位老師怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"為每位老師建立一個日曆，表單加一題「選擇老師」，再依答案使用不同的日曆 ID。先把一位的流程跑順，再加第二位。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#auto">流程自動化</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="auto" href="index.html#auto">流程自動化</a>
+                <h1>預約怎麼自動排進 Google 日曆？免費預約頁與表單做法，避免撞期</h1>
+                <div class="ax-meta"><time datetime="2026-12-26">2026 年 12 月 26 日</time><span>約 9 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/google-calendar-booking-automation.jpg" srcset="img/google-calendar-booking-automation-640.webp 640w, img/google-calendar-booking-automation.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="預約自動排日曆示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">先算一下，一筆預約要花多少時間</a></li><li><a href="#s2">兩種做法怎麼選</a></li><li><a href="#s3">做法一：內建預約頁，約 10 分鐘</a></li><li><a href="#s4">做法二：表單送出後，檢查空檔再建立行程</a></li><li><a href="#s5">上線前，用這六筆測試</a></li><li><a href="#s6">休假和臨時有事怎麼辦</a></li><li><a href="#s7">用量夠不夠</a></li><li><a href="#s8">零散的行程，交給 Gemini</a></li><li><a href="#s9">上線檢查</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>一對一的預約，先用 Google 日曆內建的預約頁，個人帳號就能免費開一個，而且會自動避開沒空的時段。需要多種服務、不同時長或自訂檢查時，再用表單加一小段程式。</p></div>
+<h2 id="s1">先算一下，一筆預約要花多少時間</h2>
+<p>客人傳訊息問：「週三下午有空嗎？」你翻日曆、回覆、等他確認、手動建立行程，隔天再提醒一次。來回五、六則訊息，才完成一筆。</p>
+<p>更麻煩的是兩個人同時問到同一個時段。你回了第一位，忘記第二位也在等，就撞期了。</p>
+<p>自動化要解決的不是「建立行程」這個動作，而是<strong>先確認那段時間還空著</strong>。</p>
+<h2 id="s2">兩種做法怎麼選</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">比較</th>
+<th scope="col">日曆內建預約頁</th>
+<th scope="col">表單加程式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>適合</td>
+<td>諮詢、面談、試聽</td>
+<td>多種服務、不同時長、要寫進試算表</td>
+</tr>
+<tr>
+<td>客人看到的畫面</td>
+<td>只列出還有空的時段</td>
+<td>自己填日期時間，送出後才檢查</td>
+</tr>
+<tr>
+<td>避免撞期</td>
+<td>自動</td>
+<td>程式檢查</td>
+</tr>
+<tr>
+<td>難度</td>
+<td>不用寫程式</td>
+<td>要貼一段程式並設定觸發條件</td>
+</tr>
+</tbody></table></div>
+<p>能用左邊就用左邊。客人直接看到空檔，體驗比填完才知道額滿好得多。</p>
+<h2 id="s3">做法一：內建預約頁，約 10 分鐘</h2>
+<p>個人 Google 帳號可以建立一個預約頁<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。請用電腦操作，手機版日曆 App 不能建立<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。</p>
+<ol class="ax-steps"><li><div><strong>建立</strong><span>在 Google 日曆點「建立」，選「預約時間表」</span></div></li><li><div><strong>設定時長</strong><span>例如每次 50 分鐘，並開放哪幾天、幾點到幾點</span></div></li><li><div><strong>加緩衝時間</strong><span>兩個預約之間留 10 分鐘，整理或移動用</span></div></li><li><div><strong>設定預約範圍</strong><span>最遠可以約多久以後、最晚要多久以前預約。預設是至少 4 小時前<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup></span></div></li><li><div><strong>設定每日上限</strong><span>避免一天被排滿</span></div></li><li><div><strong>分享連結</strong><span>放到 LINE 官方帳號、Facebook 或 Email 簽名</span></div></li></ol>
+<p>第三和第四步最常被跳過。沒有設定緩衝，三個預約會緊貼在一起；沒有設定最晚時間，客人可能約十分鐘後。</p>
+<p><strong>免費版的界線</strong>：想開第二個預約頁、自動寄提醒信，或同時檢查多個日曆，需要付費方案。驗證 Email 以防亂填、線上收款，則要特定的 Workspace 方案<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<h2 id="s4">做法二：表單送出後，檢查空檔再建立行程</h2>
+<p>你需要三種服務、各有不同時長，或想把資料留在試算表統計，就用這個做法。</p>
+<ol class="ax-flow"><li><strong>客人填表單</strong><span>服務、日期時間</span></li><li><strong>程式檢查</strong><span>營業時間與空檔</span></li><li><strong>建立行程</strong><span>寫進「預約」日曆</span></li><li><strong>記錄結果</strong><span>成功或需改期</span></li></ol>
+<h3>準備</h3>
+<ol class="ax-steps"><li><div><strong>新增日曆</strong><span>在 Google 日曆另外建立一個名為「預約」的日曆，不要和私人行程混在一起</span></div></li><li><div><strong>複製日曆 ID</strong><span>在該日曆的「設定和共用」裡找到「日曆 ID」</span></div></li><li><div><strong>建立表單</strong><span>四題：姓名、Email、服務項目（單選）、預約時間（日期題，開啟「包含時間」）</span></div></li><li><div><strong>連到試算表</strong><span>最後面自己加一欄「預約狀態」</span></div></li></ol>
+<h3>貼上程式</h3>
+<p>在試算表點「擴充功能＞Apps Script」，貼上以下內容，改掉前三行設定：</p>
+<div class="ax-code ax-code"><div class="ax-code-bar"><span>Apps Script</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>const CALENDAR_ID = '貼上你的日曆 ID';
+const MINUTES = { '諮詢': 30, '試聽': 60, '到府評估': 90 };
+const OPEN = 10, CLOSE = 18; // 營業時間 10:00–18:00
+
+function bookSlot(e) {
+  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  const lastCol = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  const values = sheet.getRange(row, 1, 1, lastCol).getValues()[0];
+  const get = name =&gt; values[headers.indexOf(name)];
+  const status = text =&gt;
+    sheet.getRange(row, headers.indexOf('預約狀態') + 1).setValue(text);
+
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(30000); // 同時有人送出時，排隊處理
+    const minutes = MINUTES[get('服務項目')];
+    const start = new Date(get('預約時間'));
+    if (!minutes || isNaN(start)) return status('需處理：服務或時間不正確');
+
+    const end = new Date(start.getTime() + minutes * 60000);
+    const open = new Date(start); open.setHours(OPEN, 0, 0, 0);
+    const close = new Date(start); close.setHours(CLOSE, 0, 0, 0);
+    if (start &lt; new Date()) return status('需改期：時間已過');
+    if (start &lt; open || end &gt; close) return status('需改期：非營業時間');
+
+    const calendar = CalendarApp.getCalendarById(CALENDAR_ID);
+    const busy = calendar.getEvents(start, end)
+      .some(ev =&gt; ev.getStartTime() &lt; end &amp;&amp; ev.getEndTime() &gt; start);
+    if (busy) return status('需改期：時段已滿');
+
+    calendar.createEvent(`${get('服務項目')}｜${get('姓名')}`, start, end, {
+      description: `由預約表單建立，試算表第 ${row} 列`,
+      guests: String(get('Email')).trim(),
+      sendInvites: true
+    });
+    status('已預約');
+  } catch (err) {
+    status('失敗：' + err.message);
+  } finally {
+    lock.releaseLock();
+  }
+}</code></pre></div>
+<p>中間的 <code>LockService</code> 是關鍵。兩個人同時送出時，它讓程式一次只處理一筆，避免兩邊都以為時段是空的<sup class="cite"><a href="#ref-3" aria-label="參考資料 3">3</a></sup>。用到的日曆指令可以查官方參考文件<sup class="cite"><a href="#ref-4" aria-label="參考資料 4">4</a></sup>。</p>
+<h3>設定觸發條件</h3>
+<p>在 Apps Script 左側點時鐘圖示，新增觸發條件：函式選 <code>bookSlot</code>，活動來源選「試算表」，活動類型選「提交表單時」。這種觸發條件必須手動安裝，只貼程式不會自己執行<sup class="cite"><a href="#ref-5" aria-label="參考資料 5">5</a></sup>。</p>
+<p>表單送出後想再寄一封自訂的確認信，可以接著看<a href="google-form-auto-email-apps-script.html">表單自動寄信的做法</a>。</p>
+<aside class="ax-note ax-warn"><strong>注意</strong><p>程式只會標示「需改期」，不會自動通知客人。上線初期請每天看一次狀態欄，再決定要不要加上通知信。</p>
+</aside>
+<h2 id="s5">上線前，用這六筆測試</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">測試</th>
+<th scope="col">應該看到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常時段</td>
+<td>已預約，日曆出現行程</td>
+</tr>
+<tr>
+<td>同一時段再約一次</td>
+<td>需改期：時段已滿</td>
+</tr>
+<tr>
+<td>前一個預約結束的那一刻開始</td>
+<td>已預約，不算撞期</td>
+</tr>
+<tr>
+<td>昨天的日期</td>
+<td>需改期：時間已過</td>
+</tr>
+<tr>
+<td>17:30 約 60 分鐘</td>
+<td>需改期：非營業時間</td>
+</tr>
+<tr>
+<td>Email 故意填錯</td>
+<td>失敗，或建立後邀請寄不到</td>
+</tr>
+</tbody></table></div>
+<p>時間差了幾小時，多半是時區。到 Apps Script 的「專案設定」和日曆設定，都確認是台北時間。</p>
+<h2 id="s6">休假和臨時有事怎麼辦</h2>
+<p>在「預約」日曆直接新增一個行程，名稱寫「休息」，程式就會把那段時間當成已滿。整天休假用全天行程也可以。這樣不用改程式，不會寫程式的同事也能操作。</p>
+<h2 id="s7">用量夠不夠</h2>
+<p>個人帳號每天可以建立 5,000 個日曆行程，單次程式最多執行 6 分鐘<sup class="cite"><a href="#ref-6" aria-label="參考資料 6">6</a></sup>。一般店家很難碰到上限。官方可能調整數字，大量使用前再查一次。</p>
+<h2 id="s8">零散的行程，交給 Gemini</h2>
+<p>不是每件事都要做成表單。偶爾收到一封活動通知，可以把內容貼給 Gemini：</p>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>請根據下面的內容，在我的 Google 日曆建立行程。
+建立之前先列出：標題、日期、開始與結束時間、地點，等我確認。
+內容沒寫結束時間的話，請問我，不要自己猜。
+（貼上通知內容）</code></pre></div>
+<p>使用前要先連結 Google Workspace，並開啟活動記錄。Google 也提醒，修改有賓客的行程時，已寄出的通知信無法收回<sup class="cite"><a href="#ref-7" aria-label="參考資料 7">7</a></sup>。</p>
+<h2 id="s9">上線檢查</h2>
+<ul class="ax-check"><li>預約用獨立日曆，沒有和私人行程混在一起</li><li>表單寫清楚營業時間、取消規則和聯絡方式</li><li>只收必要的個資，不要在備註欄問病史或身分證字號</li><li>六筆測試都通過</li><li>指定一個人，每天看「需改期」和「失敗」</li></ul>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>客人可以自己取消嗎？</summary><p>內建預約頁的確認信會提供管理預約的方式。表單做法則需要客人聯絡你，刪掉日曆行程後，那個時段就會重新開放。</p>
+</details><details><summary>可以收訂金嗎？</summary><p>內建預約頁的收款需要特定付費方案<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>，而且要看所在地區是否支援。簡單的做法是確認後，另外傳付款連結。</p>
+</details><details><summary>有兩位老師怎麼辦？</summary><p>為每位老師建立一個日曆，表單加一題「選擇老師」，再依答案使用不同的日曆 ID。先把一位的流程跑順，再加第二位。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-ai-automation"><span class="ax-course-k">想有人帶著做</span><strong>工作流程 AI 自動化實戰班</strong><span>12 小時。用自己的工作流程，實際做出一個自動化。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://support.google.com/calendar/answer/16287038?hl=en" target="_blank" rel="noopener">Google 日曆說明：Compare premium features for appointment schedules</a></li><li id="ref-2"><a href="https://support.google.com/calendar/answer/10729749" target="_blank" rel="noopener">Google 日曆說明：Create an appointment schedule in Google Calendar</a></li><li id="ref-3"><a href="https://developers.google.com/apps-script/reference/lock/lock?hl=zh-tw" target="_blank" rel="noopener">Google Apps Script：Class Lock</a></li><li id="ref-4"><a href="https://developers.google.com/apps-script/reference/calendar/calendar-app" target="_blank" rel="noopener">Google Apps Script：Class CalendarApp</a></li><li id="ref-5"><a href="https://developers.google.com/apps-script/guides/triggers/installable" target="_blank" rel="noopener">Google Apps Script：Installable triggers</a></li><li id="ref-6"><a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Google Apps Script：Quotas for Google Services</a></li><li id="ref-7"><a href="https://support.google.com/gemini/answer/15305236" target="_blank" rel="noopener">Gemini Apps Help：Create &amp; manage your calendar events with Gemini Apps</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 26 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fgoogle-calendar-booking-automation.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fgoogle-calendar-booking-automation.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="excel-pivot-table-three-questions.html" rel="next"><span>← 較新的文章</span>Excel 樞紐分析表怎麼做？先回答三個問題，再讓 AI 幫你拉欄位</a><a href="ai-browser-taiwan-guide.html" rel="prev"><span>較舊的文章 →</span>AI 瀏覽器怎麼選？Atlas 關閉後，台灣能用什麼、哪些網站別讓它登入</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="auto" data-s="api、webhook、mcp 差在哪？用寄包裹一次講懂api 與 webhook串接工具總會碰到 api、webhook、mcp、token。用寄包裹的比喻說清楚差別、什麼時候用哪一個，附 json 看懂方法與安全提醒。webhook 是什麼 api 是什麼 api webhook 差別 mcp 是什麼 自動化串接流程自動化"><a href="webhook-api-explained.html"><div class="ax-thumb"><img src="img/webhook-api-explained.jpg" srcset="img/webhook-api-explained-640.webp 640w, img/webhook-api-explained.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="API 與 Webhook示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="auto">流程自動化</span><h3>API、Webhook、MCP 差在哪？用寄包裹一次講懂</h3><p>串接工具總會碰到 API、Webhook、MCP、Token。用寄包裹的比喻說清楚差別、什麼時候用哪一個，附 JSON 看懂方法與安全提醒。</p><div class="ax-meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="auto" data-s="gmail 附件自動存到雲端硬碟：複製這段程式，10 分鐘完成附件自動歸檔每月手動下載發票與報價單？用免費的 google apps script，自動把 gmail 附件依月份存進雲端硬碟。附完整程式、設定步驟與除錯方法。gmail 附件 自動下載 apps script 教學 google drive 自動歸檔 發票 自動整理 gas 範例流程自動化"><a href="gmail-attachments-to-drive.html"><div class="ax-thumb"><img src="img/gmail-attachments-to-drive.jpg" srcset="img/gmail-attachments-to-drive-640.webp 640w, img/gmail-attachments-to-drive.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="附件自動歸檔示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="auto">流程自動化</span><h3>Gmail 附件自動存到雲端硬碟：複製這段程式，10 分鐘完成</h3><p>每月手動下載發票與報價單？用免費的 Google Apps Script，自動把 Gmail 附件依月份存進雲端硬碟。附完整程式、設定步驟與除錯方法。</p><div class="ax-meta"><time datetime="2026-12-06">2026 年 12 月 6 日</time><span>5 分鐘</span></div></div></a></article><article class="ax-card" data-c="agent" data-s="你需要的可能不是 ai agent：工作流程和代理的差別一次說清流程還是代理什麼都要做成 ai agent？用三個問題判斷該用固定流程、ai 加流程，還是代理。比較成本、可預測性，附客服分流實例。ai agent 是什麼 ai 工作流程 agent 和 workflow 差別 ai 自動化 選擇 ai 代理 導入ai agent"><a href="workflow-vs-agent.html"><div class="ax-thumb"><img src="img/workflow-vs-agent.jpg" srcset="img/workflow-vs-agent-640.webp 640w, img/workflow-vs-agent.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="流程還是代理示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="agent">AI Agent</span><h3>你需要的可能不是 AI Agent：工作流程和代理的差別一次說清</h3><p>什麼都要做成 AI Agent？用三個問題判斷該用固定流程、AI 加流程，還是代理。比較成本、可預測性，附客服分流實例。</p><div class="ax-meta"><time datetime="2026-12-10">2026 年 12 月 10 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>

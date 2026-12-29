@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel 樞紐分析表怎麼做？先回答三個問題，再讓 AI 幫你拉欄位｜智日未來科技</title>
+    <meta name="description" content="不知道欄位該拖到列、欄還是值？用三個問題決定樞紐分析表的位置，附可複製的練習資料、AI 提示詞，以及數字對不上時的檢查法。">
+    <meta name="keywords" content="樞紐分析表,樞紐分析表 教學,Excel 樞紐分析,樞紐分析表 AI,資料透視表,Copilot 樞紐分析">
+    <meta name="author" content="智日未來科技有限公司">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="智日未來科技 WisdomDaytech">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html">
+    <meta property="og:title" content="Excel 樞紐分析表怎麼做？先回答三個問題，再讓 AI 幫你拉欄位">
+    <meta property="og:description" content="不知道欄位該拖到列、欄還是值？用三個問題決定樞紐分析表的位置，附可複製的練習資料、AI 提示詞，以及數字對不上時的檢查法。">
+    <meta property="og:image" content="https://wisdomdaytech.github.io/com.tw/insights/img/excel-pivot-table-three-questions.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="樞紐分析表三問示意圖">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-27T08:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-27T18:00:00+08:00">
+    <meta property="article:section" content="數據與報表">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html#article","mainEntityOfPage":"https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html","headline":"Excel 樞紐分析表怎麼做？先回答三個問題，再讓 AI 幫你拉欄位","description":"不知道欄位該拖到列、欄還是值？用三個問題決定樞紐分析表的位置，附可複製的練習資料、AI 提示詞，以及數字對不上時的檢查法。","image":["https://wisdomdaytech.github.io/com.tw/insights/img/excel-pivot-table-three-questions.jpg"],"datePublished":"2026-12-27T08:00:00+08:00","dateModified":"2026-12-27T18:00:00+08:00","inLanguage":"zh-Hant-TW","articleSection":"數據與報表","keywords":"樞紐分析表, 樞紐分析表 教學, Excel 樞紐分析, 樞紐分析表 AI, 資料透視表, Copilot 樞紐分析","wordCount":2441,"author":{"@type":"Organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/#about"},"publisher":{"@type":"Organization","@id":"https://wisdomdaytech.github.io/com.tw/#organization","name":"智日未來科技 WisdomDaytech","url":"https://wisdomdaytech.github.io/com.tw/","logo":{"@type":"ImageObject","url":"https://wisdomdaytech.github.io/com.tw/image/logo.png"}},"isPartOf":{"@type":"Blog","@id":"https://wisdomdaytech.github.io/com.tw/insights/#blog","name":"AI 實戰觀點"},"citation":[{"@type":"CreativeWork","name":"Microsoft 支援：Create a PivotTable to analyze worksheet data","url":"https://support.microsoft.com/en-us/Excel/get-started/create-a-pivottable-to-analyze-worksheet-data"},{"@type":"CreativeWork","name":"Microsoft 支援：Create PivotTables with Copilot in Excel","url":"https://support.microsoft.com/en-au/topic/create-pivottables-with-copilot-in-excel-93f14f4e-1cb4-4d24-9509-d36a8677d652"},{"@type":"CreativeWork","name":"Microsoft 支援：Refresh PivotTable data","url":"https://support.microsoft.com/en-us/excel/refresh-pivottable-data"},{"@type":"CreativeWork","name":"Microsoft Q&A：Excel’s Auto Refresh disappeared（2026/3）","url":"https://learn.microsoft.com/en-us/answers/questions/5792973/excels-auto-refresh-disappeared"},{"@type":"CreativeWork","name":"Google 文件編輯器說明：Create & use pivot tables","url":"https://support.google.com/docs/answer/1272900"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://wisdomdaytech.github.io/com.tw/"},{"@type":"ListItem","position":2,"name":"AI 實戰觀點","item":"https://wisdomdaytech.github.io/com.tw/insights/"},{"@type":"ListItem","position":3,"name":"Excel 樞紐分析表怎麼做？先回答三個問題，再讓 AI 幫你拉欄位","item":"https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"樞紐分析表和 SUMIFS 要學哪一個？","acceptedAnswer":{"@type":"Answer","text":"臨時探索用樞紐分析表，換欄位很快。格式固定、每個月都要填同一張報表時，用 SUMIFS 比較穩定。兩個都會用到，先學樞紐分析表。"}},{"@type":"Question","name":"會改到原始資料嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。樞紐分析表是另外產生的彙總，刪掉也不影響原始資料。"}},{"@type":"Question","name":"可以把樞紐分析表寄給客戶嗎？","acceptedAnswer":{"@type":"Answer","text":"先注意：對方可能點兩下就看到明細。對外提供時，請複製後貼成值，或轉成 PDF。"}},{"@type":"Question","name":"列標籤太多，看不出重點怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"依金額由大到小排序，只看前十名。或先往上一層看，例如用「品類」代替「商品」。"}}]}]}</script>
+    <link rel="icon" href="../image/logo.png">
+    <link rel="apple-touch-icon" href="../image/logo.png">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../theme-init.js"></script>
+    <script src="../theme.js" defer></script>
+    <link rel="stylesheet" href="../style.css?v=20261223h">
+    <link rel="stylesheet" href="insights.css?v=20261223c">
+</head>
+<body class="ax-page">
+    <a class="ax-skip" href="#main">跳到主要內容</a>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="../index.html#home" class="logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="logo-image">
+                <span class="logo-text">智日未來科技 WisdomDaytech</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home">首頁</a>
+                </li>
+                <li class="nav-item dropdown course-nav">
+                    <div class="nav-dropdown-heading"><a href="../index.html#corporate">AI 課程</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="course-nav-menu" aria-label="展開 AI 課程子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="course-nav-menu">
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-microsoft"><i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>微軟環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ms-ai-basic" data-course-id="ms-ai-basic">
+                                <i class="fas fa-seedling"></i>
+                                <span><span style="color:var(--category-green)">基礎入門(6hr)</span> 微軟 AI 工作流程自動化基礎班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-advanced" data-course-id="ms-ai-advanced">
+                                <i class="fas fa-diagram-project"></i>
+                                <span><span style="color:var(--category-green)">進階實作(6hr)</span> 微軟 AI 工作流程自動化進階班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ms-ai-manager" data-course-id="ms-ai-manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span><span style="color:var(--category-green)">主管必修(6–12hr)</span> 微軟 AI 工作流程進階重塑班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-dashboard" data-course-id="ai-dashboard">
+                                <i class="fas fa-gauge-high"></i>
+                                <span><span style="color:var(--category-green)">數據決策(6–12hr)</span> AI 數據儀表板開發實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-ai" data-course-id="microsoft-ai">
+                                <i class="fa-brands fa-microsoft"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 工作自動化班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-microsoft-auto" data-course-id="microsoft-auto">
+                                <i class="fa-brands fa-windows"></i>
+                                <span><span style="color:var(--category-green)">整合實戰(12hr)</span> Microsoft AI 全站自動化班<small class="course-paid-ai-label" data-course-paid-ai="microsoft-auto">兩天皆需具備 Copilot Studio／Power Automate 付費授權</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#env-google"><i class="fa-brands fa-google" aria-hidden="true"></i><span>Google 環境</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-ai-essential" data-course-id="ai-essential">
+                                <i class="fa-solid fa-eye"></i>
+                                <span><span style="color:var(--category-red)">必修基礎(6hr)</span> 人人都該會的生成式 AI 應用班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-automation" data-course-id="ai-automation">
+                                <i class="fas fa-cogs"></i>
+                                <span><span style="color:var(--category-orange)">行政必修(12hr)</span> 工作流程 AI 自動化實戰班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-analytics" data-course-id="ai-analytics">
+                                <i class="fas fa-chart-line"></i>
+                                <span><span style="color:var(--category-orange)">財管必修(12hr)</span> AI 數據分析與決策輔佐班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-ai-communication" data-course-id="ai-communication">
+                                <i class="fas fa-envelope"></i>
+                                <span><span style="color:var(--category-orange)">營運必修(12hr)</span> 營運智慧 AI 通訊助理班</span>
+                            </a></li>
+                            <li><a href="../index.html#course-digital-media" data-course-id="digital-media">
+                                <i class="fas fa-video"></i>
+                                <span><span style="color:var(--category-orange)">行銷必修(12hr)</span> 自媒體 AI 數位創作經營班<small class="course-paid-ai-label" data-course-paid-ai="digital-media">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-human-resources" data-course-id="human-resources">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span><span style="color:var(--category-orange)">人資必修(12hr)</span> 人資 AI 招募排班績效班<small class="course-paid-ai-label" data-course-paid-ai="human-resources">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-vibe-coding" data-course-id="vibe-coding">
+                                <i class="fas fa-code"></i>
+                                <span><span style="color:var(--category-orange)">開發必修(12hr)</span> Vibe Coding AI 軟體開發班<small class="course-paid-ai-label" data-course-paid-ai="vibe-coding">第二天需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            <li><a href="../index.html#course-cluade-master" data-course-id="cluade-master">
+                                <i class="fa-solid fa-robot"></i>
+                                <span><span style="color:var(--category-green)">AI 工具(12hr)</span> Claude/Codex 全能 AI Agent 大師班<small class="course-paid-ai-label" data-course-paid-ai="cluade-master">兩天皆需擁有付費 AI 帳號</small></span>
+                            </a></li>
+                            </ul>
+                        </li>
+                        <li class="course-nav-group"><a class="course-nav-title" href="../index.html#enterprise-training"><i class="fas fa-users" aria-hidden="true"></i><span>企業客製與內訓</span></a>
+                            <ul>
+                                <li><a href="../index.html#course-enterprise-custom" data-course-id="enterprise-custom">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span><span style="color:var(--category-green)">量身打造(時數彈性)</span> 企業客製化課程</span>
+                            </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item" style="display: none;">
+                    <a href="../index.html#consulting">自動化顧問</a>
+                </li>
+                <li class="nav-item dropdown product-nav">
+                    <div class="nav-dropdown-heading"><a href="../products.html">產品</a><button type="button" class="nav-disclosure" data-nav-toggle aria-expanded="false" aria-controls="product-nav-menu" aria-label="展開產品子選單"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                    <ul class="dropdown-menu" id="product-nav-menu">
+                        <li><a href="../social-focus.html"><i class="fas fa-bullseye" aria-hidden="true"></i><span>輿情即時掌控系統｜品牌與關鍵字監測</span></a></li>
+                        <li><a href="../customer-care-system.html"><i class="fas fa-comments" aria-hidden="true"></i><span>客情維護系統｜多平台整合收件匣</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="active" aria-current="page">AI 實戰觀點</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about">關於我們</a>
+                </li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換為淺色模式" title="切換為淺色模式">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+            </button>
+            <button class="mobile-menu-toggle" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="開啟或收合導覽選單">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+    </header>
+    <div id="theme-toast" class="theme-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="main" class="ax-main">
+        <article class="ax-article">
+            <nav class="ax-crumb" aria-label="頁面路徑"><a href="../index.html">首頁</a><span>/</span><a href="index.html">AI 實戰觀點</a><span>/</span><a href="index.html#data">數據與報表</a></nav>
+            <header class="ax-head">
+                <a class="ax-chip" data-c="data" href="index.html#data">數據與報表</a>
+                <h1>Excel 樞紐分析表怎麼做？先回答三個問題，再讓 AI 幫你拉欄位</h1>
+                <div class="ax-meta"><time datetime="2026-12-27">2026 年 12 月 27 日</time><span>約 6 分鐘讀完</span><a href="../index.html#about">智日未來科技</a></div>
+            </header>
+            <figure class="ax-cover"><img src="img/excel-pivot-table-three-questions.jpg" srcset="img/excel-pivot-table-three-questions-640.webp 640w, img/excel-pivot-table-three-questions.jpg 1200w" sizes="(max-width:900px) 94vw, 1080px" width="1200" height="630" alt="樞紐分析表三問示意圖" fetchpriority="high"></figure>
+            <div class="ax-layout">
+                <aside class="ax-toc" aria-label="文章目錄"><details open><summary>這篇會談到</summary><ol><li><a href="#s1">難的不是操作，是不知道要拖去哪裡</a></li><li><a href="#s2">練習資料：複製就能用</a></li><li><a href="#s3">第一張表：哪個月比較好</a></li><li><a href="#s4">第二張表：換一個欄位，就看到問題</a></li><li><a href="#s5">讓 AI 幫忙：先問問題，再決定欄位</a></li><li><a href="#s6">數字怪怪的，先查這四個地方</a></li><li><a href="#s7">交出去之前，三步核對</a></li><li><a href="#s8">Google 試算表也可以</a></li><li><a href="#s9">今天就練一次</a></li><li><a href="#faq">常見問題</a></li><li><a href="#refs">參考資料</a></li></ol></details></aside>
+                <div class="ax-body">
+                    <div class="ax-key"><strong>先講結論</strong><p>動手之前先回答三題：要看什麼數字、按什麼分、跟什麼比。三個答案就是「值、列、欄」。位置決定好了，用滑鼠拖或請 AI 做都很快；最後一定要拿總計和原始資料對一次。</p></div>
+<h2 id="s1">難的不是操作，是不知道要拖去哪裡</h2>
+<p>插入樞紐分析表只要兩下。接著右邊出現一排欄位和四個空格，大部分的人就停在這裡，隨便拖一拖，得到一張看不懂的表。</p>
+<p>換個順序就簡單了：<strong>先把問題說成一句話，再把句子拆開。</strong></p>
+<p>「我想看<strong>各門市</strong>的<strong>業績</strong>，<strong>十一月和十二月</strong>差多少？」</p>
+<div class="ax-table ax-compare"><table><thead><tr><th scope="col">問自己</th><th scope="col">放到哪裡</th></tr></thead><tbody><tr><td>要看什麼數字？業績</td><td>值</td></tr><tr><td>按什麼分？各門市</td><td>列</td></tr><tr><td>跟什麼比？兩個月份</td><td>欄</td></tr></tbody></table></div>
+<p>第四格「篩選」先空著。等看完全貌，想只看某一類時再用。</p>
+<h2 id="s2">練習資料：複製就能用</h2>
+<p>全選下面的內容，貼到 Excel 的 A1，按「插入＞表格」：</p>
+<div class="ax-code ax-code"><div class="ax-code-bar"><span>貼到 Excel A1</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>日期	門市	品類	金額
+2026/11/3	台北	飲料	3200
+2026/11/8	台北	甜點	1800
+2026/11/12	桃園	飲料	2600
+2026/11/15	桃園	甜點	900
+2026/11/20	台中	飲料	2100
+2026/11/26	台中	甜點	1500
+2026/12/2	台北	飲料	2700
+2026/12/6	台北	甜點	2600
+2026/12/10	桃園	飲料	2800
+2026/12/13	桃園	甜點	700
+2026/12/18	台中	飲料	2400
+2026/12/22	台中	甜點	2100</code></pre></div>
+<p>12 筆，總計 25,400 元。這是示範用的數字。Microsoft 建議先整理成表格，標題只佔一列、每欄都有不重複的名稱，也不要有合併儲存格<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。資料還很亂的話，先看<a href="clean-data-before-ai.html">這五個地方</a>。</p>
+<h2 id="s3">第一張表：哪個月比較好</h2>
+<ol class="ax-steps"><li><div><strong>插入</strong><span>點資料任一格，選「插入＞樞紐分析表」，放在新工作表</span></div></li><li><div><strong>列</strong><span>拖入「門市」</span></div></li><li><div><strong>欄</strong><span>拖入「日期」，在日期上按右鍵，選「組成群組＞月」</span></div></li><li><div><strong>值</strong><span>拖入「金額」</span></div></li></ol>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">門市</th>
+<th scope="col">11 月</th>
+<th scope="col">12 月</th>
+<th scope="col">總計</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>台北</td>
+<td>5,000</td>
+<td>5,300</td>
+<td>10,300</td>
+</tr>
+<tr>
+<td>桃園</td>
+<td>3,500</td>
+<td>3,500</td>
+<td>7,000</td>
+</tr>
+<tr>
+<td>台中</td>
+<td>3,600</td>
+<td>4,500</td>
+<td>8,100</td>
+</tr>
+<tr>
+<td>總計</td>
+<td>12,100</td>
+<td>13,300</td>
+<td>25,400</td>
+</tr>
+</tbody></table></div>
+<p>看起來一切順利：總業績成長約一成，沒有門市退步。如果停在這裡，你會漏掉兩件事。</p>
+<h2 id="s4">第二張表：換一個欄位，就看到問題</h2>
+<p>把「欄」的日期拿掉，換成「品類」。桃園的甜點只有 1,600 元。但桃園本來就比較小，所以改看比例比較公平。</p>
+<p>在值的欄位選「值欄位設定＞值的顯示方式」，改成「列總和百分比」：</p>
+<figure class="ax-chart"><figcaption>各門市的甜點占比</figcaption><div class="ax-bar"><span>台中</span><div class="ax-track"><i style="width:100.0%"></i></div><b>44.4%</b></div><div class="ax-bar"><span>台北</span><div class="ax-track"><i style="width:96.2%"></i></div><b>42.7%</b></div><div class="ax-bar hl"><span>桃園</span><div class="ax-track"><i style="width:51.6%"></i></div><b>22.9%</b></div></figure>
+<p>桃園的甜點占比大約只有其他店的一半。這是下一個值得問的問題：是沒有陳列、常缺貨，還是附近客人不同？樞紐分析表不會告訴你原因，但它告訴你該去問哪一家店。</p>
+<p>另一件事藏在台北。把「品類」加到「列」、放在門市下面，會看到台北的飲料從 3,200 降到 2,700，只是被甜點的成長蓋過去了。</p>
+<aside class="ax-note ax-tip"><strong>小提醒</strong><p>想同時看金額和百分比，把「金額」拖進「值」兩次，一個顯示加總，一個顯示百分比<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+</aside>
+<h2 id="s5">讓 AI 幫忙：先問問題，再決定欄位</h2>
+<p>不需要把整份資料貼給 AI。給它欄位名稱就夠了：</p>
+<div class="ax-code ax-prompt"><div class="ax-code-bar"><span>可以直接複製</span><button type="button" data-copy>複製</button></div><pre tabindex="0"><code>我要在 Excel 做樞紐分析表。
+欄位有：日期、門市、品類、金額。一列是一筆交易，沒有小計。
+我想知道的是：＿＿＿＿＿＿
+
+請先問我最多 3 個問題，確認我要看的數字、分類和比較對象。
+我回答後，請告訴我：
+1. 列、欄、值、篩選各放什麼欄位
+2. 值要用加總、計數還是平均，為什麼
+3. 做出來後，用哪一個數字和原始資料核對
+4. 這張表看不出來的事情是什麼</code></pre></div>
+<p>第四題能避免過度解讀。</p>
+<p>有 Copilot 的話，可以直接請它做。官方示範的說法就是把三個答案寫進一句話：「建立一個樞紐分析表，顯示銷售額加總，月份放在列，類別放在欄」<sup class="cite"><a href="#ref-2" aria-label="參考資料 2">2</a></sup>。它做完後，你仍然要自己核對。</p>
+<h2 id="s6">數字怪怪的，先查這四個地方</h2>
+<div class="ax-table"><table>
+<thead>
+<tr>
+<th scope="col">看到的狀況</th>
+<th scope="col">通常是什麼原因</th>
+<th scope="col">怎麼處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>金額變成 1、2、3</td>
+<td>金額欄有文字，被當成「計數」</td>
+<td>把文字改成數字，再把計算方式改回加總</td>
+</tr>
+<tr>
+<td>出現「台北」和「台北 」兩列</td>
+<td>多了空白或寫法不同</td>
+<td>回原始資料統一名稱</td>
+</tr>
+<tr>
+<td>新增資料沒有出現</td>
+<td>還沒重新整理</td>
+<td>按 Alt+F5，或在表上按右鍵選「重新整理」</td>
+</tr>
+<tr>
+<td>日期沒辦法按月分組</td>
+<td>有些日期其實是文字</td>
+<td>找出靠左對齊的日期重新輸入</td>
+</tr>
+</tbody></table></div>
+<p>第一種最常見。Microsoft 說明，數字欄預設用加總，但只要被判讀成文字，就會變成計數<sup class="cite"><a href="#ref-1" aria-label="參考資料 1">1</a></sup>。</p>
+<p>第三種要特別小心。Microsoft 已經開始測試自動重新整理，但官方說明目前仍標示只提供給 Insider 測試成員<sup class="cite"><a href="#ref-3" aria-label="參考資料 3">3</a></sup>。3 月時官方論壇的回覆也是一樣<sup class="cite"><a href="#ref-4" aria-label="參考資料 4">4</a></sup>。在你的電腦確定有這項功能之前，交報告前請手動重新整理一次。</p>
+<p>也可以在「樞紐分析表選項＞資料」勾選「檔案開啟時自動更新」，至少每次打開都是新的。</p>
+<h2 id="s7">交出去之前，三步核對</h2>
+<ol class="ax-steps"><li><div><strong>對總計</strong><span>樞紐分析表右下角的總計，要等於原始資料的 =SUM()。示範資料是 25,400</span></div></li><li><div><strong>抽一格</strong><span>在台北 12 月的 5,300 上點兩下，Excel 會列出組成它的明細，確認是 2,700 加 2,600</span></div></li><li><div><strong>對筆數</strong><span>把值改成「計數」，總數要等於原始資料的列數，這裡是 12</span></div></li></ol>
+<p>第二步很好用。主管問「這個數字怎麼來的」，點兩下就能回答。</p>
+<h2 id="s8">Google 試算表也可以</h2>
+<p>選取資料後點「插入＞資料透視表」。它有時會在側邊列出建議的表格，可以直接套用，再改成你要的欄位。想看明細，一樣在數字上點兩下<sup class="cite"><a href="#ref-5" aria-label="參考資料 5">5</a></sup>。</p>
+<p>概念完全相同，三個問題照樣適用。</p>
+<h2 id="s9">今天就練一次</h2>
+<ul class="ax-check"><li>把一個工作上的問題寫成一句話，圈出數字、分類、比較對象</li><li>資料每欄有標題，沒有小計列和合併儲存格</li><li>做出第一張表，總計對得起來</li><li>換掉一個欄位，看看有沒有新發現</li><li>寫下一個「要去問誰」的下一步</li></ul>
+
+<h2 id="faq">常見問題</h2>
+<div class="ax-faq"><details><summary>樞紐分析表和 SUMIFS 要學哪一個？</summary><p>臨時探索用樞紐分析表，換欄位很快。格式固定、每個月都要填同一張報表時，用 SUMIFS 比較穩定。兩個都會用到，先學樞紐分析表。</p>
+</details><details><summary>會改到原始資料嗎？</summary><p>不會。樞紐分析表是另外產生的彙總，刪掉也不影響原始資料。</p>
+</details><details><summary>可以把樞紐分析表寄給客戶嗎？</summary><p>先注意：對方可能點兩下就看到明細。對外提供時，請複製後貼成值，或轉成 PDF。</p>
+</details><details><summary>列標籤太多，看不出重點怎麼辦？</summary><p>依金額由大到小排序，只看前十名。或先往上一層看，例如用「品類」代替「商品」。</p>
+</details></div>
+                    <a class="ax-course" href="../index.html#course-ai-analytics"><span class="ax-course-k">想有人帶著做</span><strong>AI 數據分析與決策輔佐班</strong><span>12 小時。從整理資料到做出能用的報表。</span><em>看課程內容 →</em></a>
+                    <section class="ax-refs" aria-labelledby="refs"><h2 id="refs">參考資料</h2><ol><li id="ref-1"><a href="https://support.microsoft.com/en-us/Excel/get-started/create-a-pivottable-to-analyze-worksheet-data" target="_blank" rel="noopener">Microsoft 支援：Create a PivotTable to analyze worksheet data</a></li><li id="ref-2"><a href="https://support.microsoft.com/en-au/topic/create-pivottables-with-copilot-in-excel-93f14f4e-1cb4-4d24-9509-d36a8677d652" target="_blank" rel="noopener">Microsoft 支援：Create PivotTables with Copilot in Excel</a></li><li id="ref-3"><a href="https://support.microsoft.com/en-us/excel/refresh-pivottable-data" target="_blank" rel="noopener">Microsoft 支援：Refresh PivotTable data</a></li><li id="ref-4"><a href="https://learn.microsoft.com/en-us/answers/questions/5792973/excels-auto-refresh-disappeared" target="_blank" rel="noopener">Microsoft Q&amp;A：Excel’s Auto Refresh disappeared（2026/3）</a></li><li id="ref-5"><a href="https://support.google.com/docs/answer/1272900" target="_blank" rel="noopener">Google 文件編輯器說明：Create &amp; use pivot tables</a></li></ol><p class="ax-small">資料查核：2026 年 12 月 27 日。工具功能、價格與法規可能更新，請以官方最新公告為準。本文以 AI 協助撰寫與製圖，未標示來源的數字與人名為說明用的示範。</p></section>
+                    <div class="ax-share"><span>覺得有用，傳給同事</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fexcel-pivot-table-three-questions.html" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwisdomdaytech.github.io%2Fcom.tw%2Finsights%2Fexcel-pivot-table-three-questions.html" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy-link="https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html">複製連結</button></div>
+                </div>
+            </div>
+        </article>
+        <nav class="ax-pn" aria-label="前後文章"><a href="youtube-title-thumbnail-test.html" rel="next"><span>← 較新的文章</span>YouTube 動態縮圖上線，標題和縮圖怎麼測？AI 出 10 組，讓數據選</a><a href="google-calendar-booking-automation.html" rel="prev"><span>較舊的文章 →</span>預約怎麼自動排進 Google 日曆？免費預約頁與表單做法，避免撞期</a></nav>
+        <section class="ax-related"><h2>接著讀</h2><div class="ax-grid"><article class="ax-card" data-c="data" data-s="pdf 表格轉 excel 不用重打：三種方法與 ai 抄錯的檢查法pdf 轉 excelpdf 報表要重打一次？比較 excel power query、ai 擷取與手動三種方法，教你依 pdf 類型選擇，用合計與抽查抓出錯誤，附提示詞。pdf 轉 excel pdf 表格 擷取 power query pdf ai 讀取 pdf 發票 轉 excel數據與報表"><a href="pdf-to-excel.html"><div class="ax-thumb"><img src="img/pdf-to-excel.jpg" srcset="img/pdf-to-excel-640.webp 640w, img/pdf-to-excel.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="PDF 轉 Excel示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="data">數據與報表</span><h3>PDF 表格轉 Excel 不用重打：三種方法與 AI 抄錯的檢查法</h3><p>PDF 報表要重打一次？比較 Excel Power Query、AI 擷取與手動三種方法，教你依 PDF 類型選擇，用合計與抽查抓出錯誤，附提示詞。</p><div class="ax-meta"><time datetime="2026-12-21">2026 年 12 月 21 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="data" data-s="發了貼文業績就上升？四個相關不等於因果的陷阱相關不是因果發文那週業績變好，是貼文有效嗎？用生活例子說明巧合、第三因素、因果倒置與極端值，教你設計簡單的小測試，附 ai 檢查提示詞。相關不等於因果 數據分析 錯誤 行銷成效分析 辛普森悖論 ab 測試 小店數據與報表"><a href="correlation-trap.html"><div class="ax-thumb"><img src="img/correlation-trap.jpg" srcset="img/correlation-trap-640.webp 640w, img/correlation-trap.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="相關不是因果示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="data">數據與報表</span><h3>發了貼文業績就上升？四個相關不等於因果的陷阱</h3><p>發文那週業績變好，是貼文有效嗎？用生活例子說明巧合、第三因素、因果倒置與極端值，教你設計簡單的小測試，附 AI 檢查提示詞。</p><div class="ax-meta"><time datetime="2026-12-12">2026 年 12 月 12 日</time><span>3 分鐘</span></div></div></a></article><article class="ax-card" data-c="basics" data-s="chatgpt、claude、gemini 怎麼選？用你手上的工作測一次就知道三大 ai 怎麼選chatgpt、claude、gemini 哪個好用？與其看排行榜，不如拿自己的三件工作各測一次。附 30 分鐘測試表、評分標準與選擇原則。chatgpt claude gemini 比較 ai 工具推薦 生成式 ai 怎麼選 ai 工具比較 2026生成式 ai 入門"><a href="choose-chatgpt-claude-gemini.html"><div class="ax-thumb"><img src="img/choose-chatgpt-claude-gemini.jpg" srcset="img/choose-chatgpt-claude-gemini-640.webp 640w, img/choose-chatgpt-claude-gemini.jpg 1200w" sizes="(max-width:640px) 92vw, 380px" width="1200" height="630" alt="三大 AI 怎麼選示意圖" loading="lazy" decoding="async"></div><div class="ax-card-body"><span class="ax-chip" data-c="basics">生成式 AI 入門</span><h3>ChatGPT、Claude、Gemini 怎麼選？用你手上的工作測一次就知道</h3><p>ChatGPT、Claude、Gemini 哪個好用？與其看排行榜，不如拿自己的三件工作各測一次。附 30 分鐘測試表、評分標準與選擇原則。</p><div class="ax-meta"><time datetime="2026-10-21">2026 年 10 月 21 日</time><span>3 分鐘</span></div></div></a></article></div></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../image/logo.png" alt="智日未來科技 WisdomDaytech" class="footer-logo-image">
+                <span>智日未來科技 WisdomDaytech</span>
+            </div>
+            <div class="footer-text">
+                AI 時代的科技教育領航者，讓你用更智慧的方式過好未來每一日
+            </div>
+            <nav class="footer-nav" aria-label="頁尾導覽">
+                <div><strong>AI 課程</strong><a href="../index.html#env-microsoft">微軟環境課程</a><a href="../index.html#env-google">Google 環境課程</a><a href="../index.html#enterprise-training">企業客製與內訓</a></div>
+                <div><strong>產品</strong><a href="../social-focus.html">輿情即時掌控系統</a><a href="../customer-care-system.html">客情維護系統</a></div>
+                <div><strong>更多</strong><a href="index.html">AI 實戰觀點</a><a href="../index.html#about">關於我們</a></div>
+            </nav>
+            
+            <!-- 聯絡資訊 -->
+            <div class="footer-contact">
+                <h3 style="color: #00d4ff; margin-bottom: 1rem; font-size: 1.2rem;">聯絡我們</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                        <i class="fab fa-line"></i>
+                        Line免費諮詢
+                    </a>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item-footer">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:WisdomDaytech@gmail.com" style="color: var(--muted); text-decoration: none;">WisdomDaytech@gmail.com</a>
+                    </div>
+                    <div class="contact-item-footer">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:02-86313606" style="color: var(--muted); text-decoration: none;">02-86313606</a>
+                    </div>
+                    <div class="contact-item-footer footer-address">
+                        <a href="https://www.google.com/maps/place/%E6%99%BA%E6%97%A5%E6%9C%AA%E4%BE%86%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/data=!4m2!3m1!1s0x0:0x266c7ef52e7c7e2c?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">110臺北市信義區基隆路一段143號十樓之1 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </div>
+
+            <div class="footer-copyright">
+                © 2026 智日未來科技有限公司 WisdomDaytech Technology Co., Ltd. 版權所有
+            </div>
+        </div>
+    </footer>
+    <a class="btn btn-line floating-line" href="https://line.me/ti/p/@154gflfs" target="_blank" rel="noopener noreferrer" aria-label="LINE免費諮詢（另開分頁）"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M27 14.7C27 8.8 22 5 16 5S5 8.8 5 14.7c0 5.2 4.3 9 10.1 9.6.4.1.6.3.5.7l-.3 1.8c-.1.5.3.7.7.4 4.1-2.4 11-7 11-12.5Z"/><text x="8.2" y="17.5" fill="#00C300" font-size="7" font-family="Arial,sans-serif" font-weight="bold">LINE</text></svg><span>LINE免費諮詢</span></a>
+    <script src="../products.js?v=20261223c"></script>
+    <script src="insights.js?v=20261223c" defer></script>
+</body>
+</html>
