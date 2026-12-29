@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://wisdomdaytech.github.io/com.tw/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://wisdomdaytech.github.io/com.tw/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://wisdomdaytech.github.io/com.tw/products.html</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/image/products/products-og.png?v=20261223f</image:loc></image:image>
   </url>
@@ -10,7 +10,19 @@
   <url><loc>https://wisdomdaytech.github.io/com.tw/customer-care-system.html</loc><lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/image/products/customer-care-og.png</image:loc></image:image>
   </url>
-  <url><loc>https://wisdomdaytech.github.io/com.tw/insights/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://wisdomdaytech.github.io/com.tw/insights/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://wisdomdaytech.github.io/com.tw/insights/custom-gpt-gems-retired.html</loc><lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/insights/img/custom-gpt-gems-retired.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://wisdomdaytech.github.io/com.tw/insights/youtube-title-thumbnail-test.html</loc><lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/insights/img/youtube-title-thumbnail-test.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://wisdomdaytech.github.io/com.tw/insights/excel-pivot-table-three-questions.html</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/insights/img/excel-pivot-table-three-questions.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://wisdomdaytech.github.io/com.tw/insights/google-calendar-booking-automation.html</loc><lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/insights/img/google-calendar-booking-automation.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://wisdomdaytech.github.io/com.tw/insights/ai-browser-taiwan-guide.html</loc><lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://wisdomdaytech.github.io/com.tw/insights/img/ai-browser-taiwan-guide.jpg</image:loc></image:image>
   </url>
